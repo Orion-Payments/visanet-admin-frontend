@@ -35,13 +35,13 @@ export default function NetworkLogTable({ initialLogs }: NetworkLogTableProps) {
 
   return (
     <>
-      <div className="bg-slate-900 rounded-xl shadow-2xl border border-slate-800 overflow-hidden font-mono">
-        <div className="p-4 border-b border-slate-800 bg-slate-950/50 flex justify-between items-center">
-          <h3 className="font-medium text-slate-400 text-sm">STREAM: /live/transactions</h3>
-          <span className="flex items-center gap-2 text-xs font-bold text-emerald-500 tracking-widest">
+      <div className="bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant overflow-hidden font-mono">
+        <div className="p-4 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+          <h3 className="font-medium text-on-surface-variant text-sm">STREAM: /live/transactions</h3>
+          <span className="flex items-center gap-2 text-xs font-bold text-success tracking-widest">
             <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-success"></span>
             </span>
             POLLING
           </span>
@@ -49,7 +49,7 @@ export default function NetworkLogTable({ initialLogs }: NetworkLogTableProps) {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="bg-slate-950/80 border-b border-slate-800 text-slate-600 uppercase text-xs tracking-wider">
+              <tr className="bg-surface-container-low border-b border-outline-variant text-outline uppercase text-xs tracking-wider">
                 <th className="px-6 py-4">TXN ID</th>
                 <th className="px-6 py-4">Issuer</th>
                 <th className="px-6 py-4">Amount</th>
@@ -57,10 +57,10 @@ export default function NetworkLogTable({ initialLogs }: NetworkLogTableProps) {
                 <th className="px-6 py-4 text-right">Timestamp</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/50">
+            <tbody className="divide-y divide-outline-variant">
               {displayLogs.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-6 py-8 text-center text-slate-500 italic">
+                  <td colSpan={5} className="px-6 py-8 text-center text-on-surface-variant italic">
                     Listening for incoming connections...
                   </td>
                 </tr>
@@ -71,24 +71,24 @@ export default function NetworkLogTable({ initialLogs }: NetworkLogTableProps) {
                     onClick={() => setSelectedLog(log)}
                     className={`cursor-pointer transition-colors ${
                       log.status === 'ERROR' || log.status === 'DENIED' 
-                        ? 'bg-red-500/5 hover:bg-red-500/10 border-l-4 border-l-red-500' 
-                        : 'hover:bg-slate-800/40 border-l-4 border-l-transparent'
+                        ? 'bg-error-container hover:bg-error-container border-l-4 border-l-error' 
+                        : 'hover:bg-surface-container border-l-4 border-l-transparent'
                     }`}
                   >
-                    <td className="px-6 py-4 font-medium text-slate-300">TXN-{log.id}</td>
-                    <td className="px-6 py-4 text-slate-400">{log.issuerId}</td>
-                    <td className="px-6 py-4 font-medium text-slate-200">
+                    <td className="px-6 py-4 font-medium text-on-surface">TXN-{log.id}</td>
+                    <td className="px-6 py-4 text-on-surface-variant">{log.issuerId}</td>
+                    <td className="px-6 py-4 font-medium text-on-surface">
                       {new Intl.NumberFormat('en-US', { minimumFractionDigits: 2 }).format(log.amount)}
                     </td>
                     <td className="px-6 py-4">
                       <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-bold ${
-                        log.responseCode === '00' ? 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20' :
-                        'text-red-400 bg-red-500/10 border border-red-500/20'
+                        log.responseCode === '00' ? 'text-success bg-success-container border border-success/40' :
+                        'text-error bg-error-container border border-error/40'
                       }`}>
                         {log.responseCode === '00' ? 'APPROVED' : `DENIED (${log.responseCode})`}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-right text-slate-500 text-xs">
+                    <td className="px-6 py-4 text-right text-on-surface-variant text-xs">
                       {(() => {
                         const date = new Date(log.processedAt);
                         if (isNaN(date.getTime())) return log.processedAt || '---';
@@ -108,16 +108,16 @@ export default function NetworkLogTable({ initialLogs }: NetworkLogTableProps) {
         </div>
         
         {/* Pagination Footer */}
-        <div className="p-4 border-t border-slate-800 bg-slate-950/50 flex items-center justify-between">
-          <div className="text-xs text-slate-500 font-mono">
-            PÁGINA <span className="text-slate-300">{page + 1}</span> DE <span className="text-slate-300">{totalPages}</span>
-            <span className="ml-4 text-slate-600">| TOTAL: {paginationData?.totalElements || 0}</span>
+        <div className="p-4 border-t border-outline-variant bg-surface-container-low flex items-center justify-between">
+          <div className="text-xs text-on-surface-variant font-mono">
+            PÁGINA <span className="text-on-surface">{page + 1}</span> DE <span className="text-on-surface">{totalPages}</span>
+            <span className="ml-4 text-outline">| TOTAL: {paginationData?.totalElements || 0}</span>
           </div>
           <div className="flex gap-2">
             <button 
               onClick={() => setPage(p => Math.max(0, p - 1))}
               disabled={page === 0}
-              className="p-1.5 rounded bg-slate-800 text-slate-400 disabled:opacity-20 hover:text-slate-200 transition-colors border border-slate-700 disabled:cursor-not-allowed"
+              className="p-1.5 rounded bg-surface-container text-on-surface-variant disabled:opacity-20 hover:text-on-surface transition-colors border border-outline-variant disabled:cursor-not-allowed"
               title="Anterior"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -125,7 +125,7 @@ export default function NetworkLogTable({ initialLogs }: NetworkLogTableProps) {
             <button 
               onClick={() => setPage(p => Math.min(totalPages - 1, p + 1))}
               disabled={page >= totalPages - 1}
-              className="p-1.5 rounded bg-slate-800 text-slate-400 disabled:opacity-20 hover:text-slate-200 transition-colors border border-slate-700 disabled:cursor-not-allowed"
+              className="p-1.5 rounded bg-surface-container text-on-surface-variant disabled:opacity-20 hover:text-on-surface transition-colors border border-outline-variant disabled:cursor-not-allowed"
               title="Próxima"
             >
               <ChevronRight className="w-4 h-4" />

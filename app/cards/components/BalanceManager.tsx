@@ -98,20 +98,20 @@ export default function BalanceManager() {
   };
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 hover:shadow-blue-500/5 font-mono">
+    <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 hover:shadow-sm font-mono">
       {/* Header */}
-      <div className="p-6 border-b border-slate-800 bg-slate-950/50 flex items-center justify-between">
+      <div className="p-6 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold text-slate-100 flex items-center gap-3">
-            <Wallet className="w-6 h-6 text-blue-500" />
+          <h2 className="text-xl font-bold text-on-surface flex items-center gap-3">
+            <Wallet className="w-6 h-6 text-primary" />
             Gerenciamento de Saldo
           </h2>
-          <p className="text-xs text-slate-500 mt-1 uppercase tracking-tighter">Sincronização em tempo real com o motor ISO 8583.</p>
+          <p className="text-xs text-on-surface-variant mt-1 uppercase tracking-tighter">Sincronização em tempo real com o motor ISO 8583.</p>
         </div>
         <button 
           onClick={() => fetchCards(true)}
           disabled={isRefreshing}
-          className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-lg text-xs font-bold transition-all active:scale-95 disabled:opacity-50 border border-slate-700 shadow-lg"
+          className="flex items-center gap-2 bg-surface-container hover:bg-surface-container-highest text-on-surface px-4 py-2 rounded-lg text-xs font-bold transition-all active:scale-95 disabled:opacity-50 border border-outline-variant shadow-lg"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
           Atualizar
@@ -122,50 +122,50 @@ export default function BalanceManager() {
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
-            <tr className="bg-slate-950/30 border-b border-slate-800 text-slate-500 uppercase tracking-wider text-[10px] font-bold">
+            <tr className="bg-surface-container-low border-b border-outline-variant text-on-surface-variant uppercase tracking-wider text-[10px] font-bold">
               <th className="px-6 py-4">Card / PAN (Ofuscado)</th>
               <th className="px-6 py-4 text-center">Status</th>
               <th className="px-6 py-4 text-right">Saldo Atual</th>
               <th className="px-6 py-4 text-right">Ações</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800">
+          <tbody className="divide-y divide-outline-variant">
             {isLoading ? (
               <tr>
                 <td colSpan={4} className="px-6 py-12 text-center">
                   <div className="flex flex-col items-center gap-3">
-                    <RefreshCw className="w-8 h-8 text-blue-500 animate-spin" />
-                    <span className="text-slate-500 animate-pulse text-xs">Aguardando resposta do motor...</span>
+                    <RefreshCw className="w-8 h-8 text-primary animate-spin" />
+                    <span className="text-on-surface-variant animate-pulse text-xs">Aguardando resposta do motor...</span>
                   </div>
                 </td>
               </tr>
             ) : cards.length === 0 ? (
               <tr>
-                <td colSpan={4} className="px-6 py-12 text-center text-slate-600 italic">
+                <td colSpan={4} className="px-6 py-12 text-center text-outline italic">
                   Nenhum cartão de teste encontrado no banco de dados.
                 </td>
               </tr>
             ) : (
               cards.map((card) => (
-                <tr key={card.id} className="hover:bg-slate-800/20 transition-colors group">
+                <tr key={card.id} className="hover:bg-surface-container transition-colors group">
                   <td className="px-6 py-4">
                     <div className="flex flex-col">
-                      <span className="text-slate-300 font-bold tracking-widest text-base">{obscurePan(card.pan || '')}</span>
-                      <span className="text-[10px] text-slate-600 uppercase mt-1">Masked ID: {card.cardNumber}</span>
+                      <span className="text-on-surface font-bold tracking-widest text-base">{obscurePan(card.pan || '')}</span>
+                      <span className="text-[10px] text-outline uppercase mt-1">Masked ID: {card.cardNumber}</span>
                     </div>
                   </td>
                   <td className="px-6 py-4 text-center">
                     <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase border ${
                       card.status === 'ACTIVE' 
-                        ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20 shadow-[0_0_10px_rgba(16,185,129,0.1)]' 
-                        : 'bg-red-500/10 text-red-400 border-red-500/20'
+                        ? 'bg-success-container text-success border-success/40 shadow-sm' 
+                        : 'bg-error-container text-error border-error/40'
                     }`}>
-                      <span className={`w-1.5 h-1.5 rounded-full ${card.status === 'ACTIVE' ? 'bg-emerald-500 animate-pulse' : 'bg-red-500'}`}></span>
+                      <span className={`w-1.5 h-1.5 rounded-full ${card.status === 'ACTIVE' ? 'bg-success animate-pulse' : 'bg-error'}`}></span>
                       {card.status}
                     </span>
                   </td>
                   <td className="px-6 py-4 text-right">
-                    <span className={`text-lg font-bold ${card.balance <= 0 ? 'text-red-500' : 'text-slate-100'}`}>
+                    <span className={`text-lg font-bold ${card.balance <= 0 ? 'text-error' : 'text-on-surface'}`}>
                       {formatCurrency(card.balance)}
                     </span>
                   </td>
@@ -173,7 +173,7 @@ export default function BalanceManager() {
                     <button 
                       onClick={() => setSelectedCard(card)}
                       disabled={card.status !== 'ACTIVE'}
-                      className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 disabled:bg-slate-800 disabled:text-slate-600 disabled:cursor-not-allowed text-white px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-lg shadow-blue-600/20 active:scale-95 border border-blue-400/20"
+                      className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 disabled:bg-surface-container disabled:text-outline disabled:cursor-not-allowed text-white px-4 py-2 rounded-lg text-xs font-bold transition-all shadow-lg shadow-sm active:scale-95 border border-primary/40"
                     >
                       <PlusCircle className="w-3.5 h-3.5" />
                       Recarregar
@@ -188,33 +188,33 @@ export default function BalanceManager() {
 
       {/* Reload Modal */}
       {selectedCard && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md">
-          <div className="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl shadow-[0_0_50px_rgba(59,130,246,0.15)] overflow-hidden animate-in fade-in zoom-in duration-200 font-mono">
-            <div className="p-6 border-b border-slate-800 bg-slate-950/50 flex items-center justify-between">
-              <h3 className="text-lg font-bold text-slate-100 flex items-center gap-2">
-                <PlusCircle className="w-5 h-5 text-blue-500" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/40 backdrop-blur-md">
+          <div className="bg-surface-container-lowest border border-outline-variant w-full max-w-md rounded-2xl shadow-sm overflow-hidden animate-in fade-in zoom-in duration-200 font-mono">
+            <div className="p-6 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+              <h3 className="text-lg font-bold text-on-surface flex items-center gap-2">
+                <PlusCircle className="w-5 h-5 text-primary" />
                 Recarga de Saldo
               </h3>
-              <button onClick={() => setSelectedCard(null)} className="text-slate-500 hover:text-slate-300 transition-colors">
+              <button onClick={() => setSelectedCard(null)} className="text-on-surface-variant hover:text-on-surface transition-colors">
                 <XCircle className="w-6 h-6" />
               </button>
             </div>
             
             <div className="p-6 space-y-6">
-              <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 shadow-inner">
-                <label className="text-[10px] text-slate-500 uppercase font-bold block mb-2">Cartão de Destino</label>
+              <div className="bg-surface-container-low p-4 rounded-xl border border-outline-variant shadow-inner">
+                <label className="text-[10px] text-on-surface-variant uppercase font-bold block mb-2">Cartão de Destino</label>
                 <div className="flex items-center gap-3">
-                  <div className="bg-blue-500/10 p-2 rounded-lg border border-blue-500/20">
-                    <CreditCard className="w-5 h-5 text-blue-400" />
+                  <div className="bg-primary-container p-2 rounded-lg border border-primary/40">
+                    <CreditCard className="w-5 h-5 text-primary" />
                   </div>
-                  <span className="text-slate-200 font-bold tracking-widest">{obscurePan(selectedCard.pan || '')}</span>
+                  <span className="text-on-surface font-bold tracking-widest">{obscurePan(selectedCard.pan || '')}</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-[10px] text-slate-500 uppercase font-bold block mb-2">Novo Valor para Testes (R$)</label>
+                <label className="text-[10px] text-on-surface-variant uppercase font-bold block mb-2">Novo Valor para Testes (R$)</label>
                 <div className="relative">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-xl">R$</span>
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold text-xl">R$</span>
                   <input 
                     type="number" 
                     step="0.01"
@@ -222,7 +222,7 @@ export default function BalanceManager() {
                     placeholder="0,00"
                     value={reloadAmount}
                     onChange={(e) => setReloadAmount(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-12 pr-4 py-4 text-3xl font-bold text-blue-400 focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 outline-none transition-all placeholder:text-slate-800 shadow-inner"
+                    className="w-full bg-surface-container-low border border-outline-variant rounded-xl pl-12 pr-4 py-4 text-3xl font-bold text-primary focus:ring-2 focus:ring-primary/40 focus:border-primary outline-none transition-all placeholder:text-outline shadow-inner"
                   />
                 </div>
               </div>
@@ -230,14 +230,14 @@ export default function BalanceManager() {
               <div className="flex gap-3 pt-2">
                 <button 
                   onClick={() => setSelectedCard(null)}
-                  className="flex-1 px-4 py-3 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800 font-bold text-sm transition-all border border-transparent hover:border-slate-700"
+                  className="flex-1 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-bold text-sm transition-all border border-transparent hover:border-outline-variant"
                 >
                   Cancelar
                 </button>
                 <button 
                   onClick={handleReload}
                   disabled={isReloading || !reloadAmount || parseFloat(reloadAmount) <= 0}
-                  className="flex-1 px-4 py-3 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white rounded-xl font-bold text-sm transition-all shadow-xl shadow-blue-600/30 active:scale-95 border border-blue-400/30"
+                  className="flex-1 px-4 py-3 bg-primary hover:bg-primary/90 disabled:opacity-50 text-white rounded-xl font-bold text-sm transition-all shadow-xl shadow-sm active:scale-95 border border-primary/40"
                 >
                   {isReloading ? 'Processando...' : 'Confirmar Recarga'}
                 </button>

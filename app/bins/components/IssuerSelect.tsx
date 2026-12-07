@@ -28,8 +28,8 @@ export default function IssuerSelect({ name = "issuerId", onIssuersLoad, ...prop
 
   if (isLoading) {
     return (
-      <div className="flex items-center gap-2 text-slate-400 text-sm bg-slate-950 border border-slate-800 rounded-lg px-4 py-2">
-        <Loader2 className="w-4 h-4 animate-spin text-purple-500" />
+      <div className="flex items-center gap-2 text-on-surface-variant text-sm bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2">
+        <Loader2 className="w-4 h-4 animate-spin text-secondary" />
         Carregando emissores...
       </div>
     );
@@ -37,7 +37,7 @@ export default function IssuerSelect({ name = "issuerId", onIssuersLoad, ...prop
 
   if (isError || !issuers) {
     return (
-      <div className="flex items-center gap-2 text-red-400 text-sm bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-2">
+      <div className="flex items-center gap-2 text-error text-sm bg-error-container border border-error/40 rounded-lg px-4 py-2">
         <AlertCircle className="w-4 h-4" />
         Erro ao carregar emissores.
       </div>
@@ -50,11 +50,11 @@ export default function IssuerSelect({ name = "issuerId", onIssuersLoad, ...prop
         <select 
           name={name} 
           disabled 
-          className="w-full bg-slate-950 border border-red-500/50 rounded-lg px-4 py-2 text-sm text-slate-500 cursor-not-allowed outline-none"
+          className="w-full bg-surface-container-low border border-error/40 rounded-lg px-4 py-2 text-sm text-on-surface-variant cursor-not-allowed outline-none"
         >
           <option value="">Nenhum emissor encontrado</option>
         </select>
-        <span className="text-xs text-red-400 font-medium">Nenhum emissor encontrado. Cadastre um primeiro na aba de Emissores.</span>
+        <span className="text-xs text-error font-medium">Nenhum emissor encontrado. Cadastre um primeiro na aba de Emissores.</span>
       </div>
     );
   }
@@ -63,7 +63,7 @@ export default function IssuerSelect({ name = "issuerId", onIssuersLoad, ...prop
     <select 
       name={name} 
       required
-      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2 focus:ring-1 focus:ring-purple-500 focus:border-purple-500 outline-none text-sm text-slate-200 transition-all hover:border-slate-700"
+      className="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2 focus:ring-1 focus:ring-secondary/40 focus:border-secondary outline-none text-sm text-on-surface transition-all hover:border-outline-variant"
       {...props}
     >
       <option value="" disabled>Selecione um Emissor</option>

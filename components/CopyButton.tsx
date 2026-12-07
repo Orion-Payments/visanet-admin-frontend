@@ -28,10 +28,10 @@ export function CopyButton({ value, label, className = '' }: CopyButtonProps) {
   return (
     <button
       onClick={handleCopy}
-      className={`inline-flex items-center gap-1.5 px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs transition-colors border border-slate-700 ${className}`}
+      className={`inline-flex items-center gap-1.5 px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-on-surface rounded text-xs transition-colors border border-outline-variant ${className}`}
       title="Copiar"
     >
-      {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3 text-slate-400" />}
+      {copied ? <Check className="w-3 h-3 text-success" /> : <Copy className="w-3 h-3 text-on-surface-variant" />}
       {label && <span>{label}</span>}
     </button>
   );

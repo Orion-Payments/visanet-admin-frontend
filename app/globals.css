@@ -1,73 +1,81 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Material Design 3 Design Tokens (VisaNet Enterprise Console)
-   Primary seed: #0B57D0 (Financial / Cloud Blue)
+   VisaNet Console: Material Design 3, tema claro com a paleta da Visa
+   - Azul Visa clássico #1A1F71 (primary)
+   - Azul Visa atual   #1434CB (secondary)
+   - Dourado Visa       #F7B600 (destaque: gold)
+   Os tokens --md-sys-* são lidos pelos componentes do Material Web (<md-*>);
+   o bloco @theme expõe os mesmos tokens como classes do Tailwind
+   (bg-primary, text-on-surface, border-outline-variant, ...).
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* M3 Primary */
-  --md-sys-color-primary: #0b57d0;
+  /* Primary: azul Visa clássico */
+  --md-sys-color-primary: #1a1f71;
   --md-sys-color-on-primary: #ffffff;
-  --md-sys-color-primary-container: #d3e3fd;
-  --md-sys-color-on-primary-container: #041e49;
+  --md-sys-color-primary-container: #e0e2ff;
+  --md-sys-color-on-primary-container: #0e1252;
 
-  /* M3 Secondary */
-  --md-sys-color-secondary: #00639b;
+  /* Secondary: azul Visa atual */
+  --md-sys-color-secondary: #1434cb;
   --md-sys-color-on-secondary: #ffffff;
-  --md-sys-color-secondary-container: #c2e7ff;
-  --md-sys-color-on-secondary-container: #001d35;
+  --md-sys-color-secondary-container: #dde3ff;
+  --md-sys-color-on-secondary-container: #001257;
 
-  /* M3 Tertiary */
-  --md-sys-color-tertiary: #146c2e;
+  /* Tertiary: dourado Visa (tom escuro para texto; o dourado da marca fica em --app-gold) */
+  --md-sys-color-tertiary: #7a5900;
   --md-sys-color-on-tertiary: #ffffff;
-  --md-sys-color-tertiary-container: #c4eed0;
-  --md-sys-color-on-tertiary-container: #072711;
+  --md-sys-color-tertiary-container: #ffe08f;
+  --md-sys-color-on-tertiary-container: #261a00;
 
-  /* M3 Error */
-  --md-sys-color-error: #b3261e;
+  /* Error */
+  --md-sys-color-error: #ba1a1a;
   --md-sys-color-on-error: #ffffff;
-  --md-sys-color-error-container: #f9dedc;
-  --md-sys-color-on-error-container: #410e0b;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #410002;
 
-  /* M3 Surface Hierarchy */
-  --md-sys-color-background: #f8f9fa;
-  --md-sys-color-on-background: #1f1f1f;
-  --md-sys-color-surface: #f8f9fa;
-  --md-sys-color-surface-dim: #dadce0;
+  /* Superfícies: branco e cinza-azulado */
+  --md-sys-color-background: #f6f7fc;
+  --md-sys-color-on-background: #1a1b22;
+  --md-sys-color-surface: #f6f7fc;
+  --md-sys-color-surface-dim: #d9dae3;
   --md-sys-color-surface-bright: #ffffff;
   --md-sys-color-surface-container-lowest: #ffffff;
-  --md-sys-color-surface-container-low: #f1f3f4;
-  --md-sys-color-surface-container: #e8eaed;
-  --md-sys-color-surface-container-high: #e1e3e6;
-  --md-sys-color-surface-container-highest: #d7dade;
+  --md-sys-color-surface-container-low: #f0f2fa;
+  --md-sys-color-surface-container: #eaedf6;
+  --md-sys-color-surface-container-high: #e4e7f1;
+  --md-sys-color-surface-container-highest: #dee1ec;
+  --md-sys-color-on-surface: #1a1b22;
+  --md-sys-color-on-surface-variant: #454652;
+  --md-sys-color-outline: #767684;
+  --md-sys-color-outline-variant: #c6c6d6;
+  --md-sys-color-inverse-surface: #2f3038;
+  --md-sys-color-inverse-on-surface: #f1f0fa;
+  --md-sys-color-inverse-primary: #bcc2ff;
+  --md-sys-color-scrim: #0e1252;
+  --md-sys-color-shadow: #000000;
 
-  --md-sys-color-on-surface: #1f1f1f;
-  --md-sys-color-on-surface-variant: #444746;
-  --md-sys-color-outline: #747775;
-  --md-sys-color-outline-variant: #c4c7c5;
-
-  /* Semantic Status Tokens */
+  /* Estados (não existem no M3; seguem a mesma lógica de cor + container) */
   --app-success: #146c2e;
-  --app-success-container: #e6f4ea;
-  --app-on-success-container: #0d652d;
+  --app-success-container: #d7f5dd;
+  --app-on-success-container: #0b3a18;
+  --app-warning: #8a5a00;
+  --app-warning-container: #fff0c7;
+  --app-on-warning-container: #3d2800;
+  --app-info: #1434cb;
+  --app-info-container: #dde3ff;
+  --app-on-info-container: #001257;
+  --app-gold: #f7b600;
 
-  --app-warning: #b06000;
-  --app-warning-container: #fef7e0;
-  --app-on-warning-container: #7a4100;
-
-  --app-info: #0b57d0;
-  --app-info-container: #e8f0fe;
-  --app-on-info-container: #174ea6;
-
-  /* Typography */
-  --md-ref-typeface-brand: var(--font-sans), "Roboto", system-ui, -apple-system, sans-serif;
-  --md-ref-typeface-plain: var(--font-sans), "Roboto", system-ui, -apple-system, sans-serif;
+  /* Tipografia */
+  --md-ref-typeface-brand: var(--font-sans), "Roboto", system-ui, sans-serif;
+  --md-ref-typeface-plain: var(--font-sans), "Roboto", system-ui, sans-serif;
   --md-sys-typescale-body-font: var(--font-sans), "Roboto", system-ui, sans-serif;
 
-  /* Component-specific overrides */
+  /* Formas */
   --md-filled-button-container-shape: 9999px;
   --md-outlined-button-container-shape: 9999px;
   --md-text-button-container-shape: 9999px;
@@ -79,72 +87,71 @@
   --md-dialog-supporting-text-color: var(--md-sys-color-on-surface-variant);
 }
 
-html.dark {
-  color-scheme: dark;
+@theme inline {
+  --font-sans: var(--font-roboto), "Roboto", system-ui, sans-serif;
+  --font-mono: var(--font-roboto-mono), "Roboto Mono", ui-monospace, monospace;
 
-  --md-sys-color-primary: #a8c7fa;
-  --md-sys-color-on-primary: #062e6f;
-  --md-sys-color-primary-container: #0842a0;
-  --md-sys-color-on-primary-container: #d3e3fd;
+  --color-primary: var(--md-sys-color-primary);
+  --color-on-primary: var(--md-sys-color-on-primary);
+  --color-primary-container: var(--md-sys-color-primary-container);
+  --color-on-primary-container: var(--md-sys-color-on-primary-container);
+  --color-secondary: var(--md-sys-color-secondary);
+  --color-on-secondary: var(--md-sys-color-on-secondary);
+  --color-secondary-container: var(--md-sys-color-secondary-container);
+  --color-on-secondary-container: var(--md-sys-color-on-secondary-container);
+  --color-tertiary: var(--md-sys-color-tertiary);
+  --color-on-tertiary: var(--md-sys-color-on-tertiary);
+  --color-tertiary-container: var(--md-sys-color-tertiary-container);
+  --color-on-tertiary-container: var(--md-sys-color-on-tertiary-container);
+  --color-error: var(--md-sys-color-error);
+  --color-on-error: var(--md-sys-color-on-error);
+  --color-error-container: var(--md-sys-color-error-container);
+  --color-on-error-container: var(--md-sys-color-on-error-container);
 
-  --md-sys-color-secondary: #7fcfff;
-  --md-sys-color-on-secondary: #003355;
-  --md-sys-color-secondary-container: #004a77;
-  --md-sys-color-on-secondary-container: #c2e7ff;
+  --color-surface: var(--md-sys-color-surface);
+  --color-surface-dim: var(--md-sys-color-surface-dim);
+  --color-surface-bright: var(--md-sys-color-surface-bright);
+  --color-surface-container-lowest: var(--md-sys-color-surface-container-lowest);
+  --color-surface-container-low: var(--md-sys-color-surface-container-low);
+  --color-surface-container: var(--md-sys-color-surface-container);
+  --color-surface-container-high: var(--md-sys-color-surface-container-high);
+  --color-surface-container-highest: var(--md-sys-color-surface-container-highest);
+  --color-on-surface: var(--md-sys-color-on-surface);
+  --color-on-surface-variant: var(--md-sys-color-on-surface-variant);
+  --color-outline: var(--md-sys-color-outline);
+  --color-outline-variant: var(--md-sys-color-outline-variant);
+  --color-scrim: var(--md-sys-color-scrim);
 
-  --md-sys-color-tertiary: #6dd58c;
-  --md-sys-color-on-tertiary: #0a3818;
-  --md-sys-color-tertiary-container: #0f5223;
-  --md-sys-color-on-tertiary-container: #c4eed0;
-
-  --md-sys-color-error: #f2b8b5;
-  --md-sys-color-on-error: #601410;
-  --md-sys-color-error-container: #8c1d18;
-  --md-sys-color-on-error-container: #f9dedc;
-
-  --md-sys-color-background: #111318;
-  --md-sys-color-on-background: #e3e3e3;
-  --md-sys-color-surface: #111318;
-  --md-sys-color-surface-dim: #111318;
-  --md-sys-color-surface-bright: #37393e;
-  --md-sys-color-surface-container-lowest: #0c0e13;
-  --md-sys-color-surface-container-low: #191c22;
-  --md-sys-color-surface-container: #1e2128;
-  --md-sys-color-surface-container-high: #282c34;
-  --md-sys-color-surface-container-highest: #333740;
-
-  --md-sys-color-on-surface: #e3e3e3;
-  --md-sys-color-on-surface-variant: #c4c7c5;
-  --md-sys-color-outline: #8e918f;
-  --md-sys-color-outline-variant: #444746;
-
-  --app-success: #6dd58c;
-  --app-success-container: #0f5223;
-  --app-on-success-container: #c4eed0;
-
-  --app-warning: #fdd663;
-  --app-warning-container: #5c3a00;
-  --app-on-warning-container: #fef7e0;
-
-  --app-info: #a8c7fa;
-  --app-info-container: #0842a0;
-  --app-on-info-container: #d3e3fd;
+  --color-success: var(--app-success);
+  --color-success-container: var(--app-success-container);
+  --color-on-success-container: var(--app-on-success-container);
+  --color-warning: var(--app-warning);
+  --color-warning-container: var(--app-warning-container);
+  --color-on-warning-container: var(--app-on-warning-container);
+  --color-info: var(--app-info);
+  --color-info-container: var(--app-info-container);
+  --color-gold: var(--app-gold);
 }
 
-/* Base styling */
+/* Base */
 body {
   background-color: var(--md-sys-color-background);
   color: var(--md-sys-color-on-surface);
-  font-family: var(--font-sans), "Roboto", system-ui, sans-serif;
+  font-family: var(--font-roboto), "Roboto", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-.font-mono-tech {
-  font-family: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+::selection {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
 }
 
-/* Material Symbols setup for <md-icon> */
+.font-mono-tech {
+  font-family: var(--font-roboto-mono), "Roboto Mono", ui-monospace, monospace;
+}
+
+/* Material Symbols para <md-icon> */
 md-icon {
   font-family: 'Material Symbols Outlined';
   font-weight: normal;
@@ -161,20 +168,54 @@ md-icon {
   -webkit-font-smoothing: antialiased;
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
+md-icon.filled {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
 
-/* M3 Surface Card utility */
+/* Cartões M3: elevado (branco com sombra leve) e tonal */
 .m3-card {
   background-color: var(--md-sys-color-surface-container-lowest);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(14, 18, 82, 0.06), 0 1px 3px 1px rgba(14, 18, 82, 0.04);
 }
-
 .m3-card-tonal {
   background-color: var(--md-sys-color-surface-container-low);
   border-radius: 16px;
 }
 
-/* Clean Scrollbars */
+/* Campos nativos (inputs/selects/textarea) no estilo "outlined" do M3. Na camada base: classes do Tailwind
+   num campo específico continuam valendo. */
+@layer base {
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    background-color: var(--md-sys-color-surface-container-lowest);
+    border-color: var(--md-sys-color-outline-variant);
+    color: var(--md-sys-color-on-surface);
+  }
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--md-sys-color-secondary);
+    outline: 2px solid color-mix(in srgb, var(--md-sys-color-secondary) 25%, transparent);
+    outline-offset: 0;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--md-sys-color-outline);
+  }
+  input[type="range"] {
+    accent-color: var(--md-sys-color-secondary);
+  }
+}
+
+/* Faixa da marca: azul Visa → dourado */
+.visa-stripe {
+  background: linear-gradient(90deg, var(--md-sys-color-primary) 0%, var(--md-sys-color-secondary) 70%, var(--app-gold) 100%);
+}
+
+/* Barras de rolagem discretas */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
