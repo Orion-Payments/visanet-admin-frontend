@@ -15,11 +15,11 @@ export function Breadcrumb() {
 
     return (
       <div key={path} className="flex items-center gap-2">
-        <ChevronRight className="w-4 h-4 text-slate-600" />
+        <ChevronRight className="w-4 h-4 text-outline" />
         {isLast ? (
-          <span className="text-slate-200 font-medium">{title}</span>
+          <span className="text-on-surface font-medium">{title}</span>
         ) : (
-          <Link href={href} className="text-slate-400 hover:text-slate-200 transition-colors">
+          <Link href={href} className="text-on-surface-variant hover:text-on-surface transition-colors">
             {title}
           </Link>
         )}
@@ -29,7 +29,7 @@ export function Breadcrumb() {
 
   return (
     <nav className="flex items-center gap-2 text-xs font-mono mb-6">
-      <Link href="/" className="text-slate-400 hover:text-slate-200 transition-colors flex items-center gap-1">
+      <Link href="/" className="text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1">
         <Home className="w-4 h-4" />
         <span>Workspace</span>
       </Link>

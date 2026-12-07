@@ -39,7 +39,7 @@ export default function ChaosLabPage() {
         icon: '🌋',
         style: {
           borderRadius: '10px',
-          background: '#1e293b',
+          background: 'var(--md-sys-color-inverse-surface)',
           color: '#fff',
         },
       });
@@ -60,10 +60,10 @@ export default function ChaosLabPage() {
   };
 
   const getLatencyColor = (ms: number) => {
-    if (ms < 500) return '#10b981'; // Emerald
-    if (ms < 2000) return '#facc15'; // Yellow
-    if (ms < 5000) return '#f97316'; // Orange
-    return '#ef4444'; // Red
+    if (ms < 500) return '#146c2e'; // success
+    if (ms < 2000) return '#f7b600'; // dourado Visa
+    if (ms < 5000) return '#c26a00'; // warning
+    return '#ba1a1a'; // error
   };
 
   const calculateApprovalRate = () => {
@@ -74,12 +74,12 @@ export default function ChaosLabPage() {
   };
 
   const approvalRate = calculateApprovalRate();
-  const approvalColor = approvalRate > 80 ? '#10b981' : approvalRate > 40 ? '#facc15' : '#ef4444';
+  const approvalColor = approvalRate > 80 ? '#146c2e' : approvalRate > 40 ? '#f7b600' : '#ba1a1a';
 
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-96">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-orange-500"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-warning"></div>
       </div>
     );
   }
@@ -87,15 +87,15 @@ export default function ChaosLabPage() {
   return (
     <div className="max-w-6xl mx-auto space-y-8 font-mono pb-32">
       {/* Header */}
-      <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 border-b border-white/5 pb-8">
+      <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 border-b border-outline-variant pb-8">
         <div>
-          <h1 className="text-4xl font-black text-slate-100 flex items-center gap-4 tracking-tighter">
-            <div className="p-3 bg-orange-600 rounded-2xl shadow-[0_0_30px_rgba(234,88,12,0.3)]">
+          <h1 className="text-4xl font-black text-on-surface flex items-center gap-4 tracking-tighter">
+            <div className="p-3 bg-warning rounded-2xl shadow-sm">
               <Activity className="w-8 h-8 text-white" />
             </div>
-            Chaos <span className="text-orange-500 italic">Laboratory</span>
+            Chaos <span className="text-warning italic">Laboratory</span>
           </h1>
-          <p className="text-slate-500 font-medium text-sm mt-4 max-w-2xl leading-relaxed">
+          <p className="text-on-surface-variant font-medium text-sm mt-4 max-w-2xl leading-relaxed">
             Ambiente controlado para injeção de falhas sistêmicas. Simule degradação de infraestrutura e valide a resiliência do ecossistema de pagamentos sob estresse extremo.
           </p>
         </div>
@@ -119,37 +119,37 @@ export default function ChaosLabPage() {
           color={approvalColor}
           description="Probabilidade estimada de sucesso para transações com cartões padrão."
         />
-        <div className="bg-orange-500/5 border border-orange-500/20 rounded-2xl p-6 flex flex-col items-center justify-center text-center">
-           <AlertTriangle className="w-10 h-10 text-orange-500 mb-3 animate-pulse" />
-           <h3 className="text-slate-100 font-bold text-sm uppercase mb-1">Status do Ambiente</h3>
-           <p className={`text-xl font-black ${offlineMode ? 'text-red-500' : 'text-emerald-500'}`}>
+        <div className="bg-warning-container border border-warning/40 rounded-2xl p-6 flex flex-col items-center justify-center text-center">
+           <AlertTriangle className="w-10 h-10 text-warning mb-3 animate-pulse" />
+           <h3 className="text-on-surface font-bold text-sm uppercase mb-1">Status do Ambiente</h3>
+           <p className={`text-xl font-black ${offlineMode ? 'text-error' : 'text-success'}`}>
              {offlineMode ? 'COMPLETELY OFFLINE' : 'DEGRADED PERFORMANCE'}
            </p>
-           <p className="text-[10px] text-slate-600 mt-2 uppercase">Monitoramento ativo via Motor C++</p>
+           <p className="text-[10px] text-outline mt-2 uppercase">Monitoramento ativo via Motor C++</p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Latency Control */}
-        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl relative overflow-hidden group">
-          <div className="absolute top-0 right-0 p-32 bg-orange-500/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+        <div className="bg-surface-container-lowest border border-outline-variant rounded-3xl p-8 shadow-2xl relative overflow-hidden group">
+          <div className="absolute top-0 right-0 p-32 bg-warning-container rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
           
           <div className="flex items-center gap-4 mb-8">
-            <div className="p-3 bg-orange-500/10 rounded-xl">
-              <Clock className="w-6 h-6 text-orange-500" />
+            <div className="p-3 bg-warning-container rounded-xl">
+              <Clock className="w-6 h-6 text-warning" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-slate-100">Controle de Latência</h2>
-              <p className="text-xs text-slate-500">Ajuste o atraso global de rede</p>
+              <h2 className="text-xl font-bold text-on-surface">Controle de Latência</h2>
+              <p className="text-xs text-on-surface-variant">Ajuste o atraso global de rede</p>
             </div>
           </div>
 
           <div className="space-y-10">
             <div>
               <div className="flex justify-between items-end mb-4">
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">Tempo de Resposta</span>
-                <span className="text-4xl font-black tabular-nums text-slate-100">
-                  {latency}<span className="text-sm text-slate-500 ml-1">ms</span>
+                <span className="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Tempo de Resposta</span>
+                <span className="text-4xl font-black tabular-nums text-on-surface">
+                  {latency}<span className="text-sm text-on-surface-variant ml-1">ms</span>
                 </span>
               </div>
               <input 
@@ -159,9 +159,9 @@ export default function ChaosLabPage() {
                 step="50"
                 value={latency}
                 onChange={(e) => setLatency(parseInt(e.target.value, 10))}
-                className="w-full h-3 bg-slate-800 rounded-full appearance-none cursor-pointer accent-orange-500"
+                className="w-full h-3 bg-surface-container rounded-full appearance-none cursor-pointer accent-warning"
               />
-              <div className="flex justify-between mt-3 text-[10px] font-bold text-slate-600 uppercase">
+              <div className="flex justify-between mt-3 text-[10px] font-bold text-outline uppercase">
                 <span>Fast (0ms)</span>
                 <span>Critical (15s)</span>
               </div>
@@ -169,14 +169,14 @@ export default function ChaosLabPage() {
 
             <div className="grid grid-cols-3 gap-2">
               {[
-                { label: 'Fiber', val: 20, color: 'hover:border-emerald-500/50' },
-                { label: '3G/4G', val: 800, color: 'hover:border-yellow-500/50' },
-                { label: 'Timeout', val: 12000, color: 'hover:border-red-500/50' },
+                { label: 'Fiber', val: 20, color: 'hover:border-success/40' },
+                { label: '3G/4G', val: 800, color: 'hover:border-warning/40' },
+                { label: 'Timeout', val: 12000, color: 'hover:border-error/40' },
               ].map(preset => (
                 <button
                   key={preset.label}
                   onClick={() => setLatency(preset.val)}
-                  className="py-3 rounded-xl bg-slate-950 border border-slate-800 text-[10px] font-bold text-slate-400 transition-all hover:text-white"
+                  className="py-3 rounded-xl bg-surface-container-low border border-outline-variant text-[10px] font-bold text-on-surface-variant transition-all hover:text-on-surface"
                 >
                   {preset.label}
                 </button>
@@ -186,14 +186,14 @@ export default function ChaosLabPage() {
         </div>
 
         {/* Fault Injection */}
-        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl space-y-6">
+        <div className="bg-surface-container-lowest border border-outline-variant rounded-3xl p-8 shadow-2xl space-y-6">
           <div className="flex items-center gap-4 mb-2">
-            <div className="p-3 bg-red-500/10 rounded-xl">
-              <ShieldAlert className="w-6 h-6 text-red-500" />
+            <div className="p-3 bg-error-container rounded-xl">
+              <ShieldAlert className="w-6 h-6 text-error" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-slate-100">Injeção de Falhas</h2>
-              <p className="text-xs text-slate-500">Simule erros sistêmicos intermitentes</p>
+              <h2 className="text-xl font-bold text-on-surface">Injeção de Falhas</h2>
+              <p className="text-xs text-on-surface-variant">Simule erros sistêmicos intermitentes</p>
             </div>
           </div>
 
@@ -202,28 +202,28 @@ export default function ChaosLabPage() {
               onClick={() => setOfflineMode(!offlineMode)}
               className={`p-6 rounded-2xl border-2 transition-all cursor-pointer flex items-center justify-between ${
                 offlineMode 
-                ? 'bg-red-500/10 border-red-500/50 shadow-[0_0_20px_rgba(239,68,68,0.1)]' 
-                : 'bg-slate-950 border-slate-800 hover:border-slate-700'
+                ? 'bg-error-container border-error/40 shadow-sm' 
+                : 'bg-surface-container-low border-outline-variant hover:border-outline-variant'
               }`}
             >
               <div className="flex items-center gap-4">
-                <div className={`p-3 rounded-xl ${offlineMode ? 'bg-red-500 text-white' : 'bg-slate-800 text-slate-500'}`}>
+                <div className={`p-3 rounded-xl ${offlineMode ? 'bg-error text-white' : 'bg-surface-container text-on-surface-variant'}`}>
                   <WifiOff className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-100">Modo Offline Total</h3>
-                  <p className="text-[10px] text-slate-500 mt-1 uppercase">Força RC 91 em 100% das chamadas</p>
+                  <h3 className="font-bold text-on-surface">Modo Offline Total</h3>
+                  <p className="text-[10px] text-on-surface-variant mt-1 uppercase">Força RC 91 em 100% das chamadas</p>
                 </div>
               </div>
-              <div className={`w-12 h-6 rounded-full relative transition-colors ${offlineMode ? 'bg-red-500' : 'bg-slate-700'}`}>
+              <div className={`w-12 h-6 rounded-full relative transition-colors ${offlineMode ? 'bg-error' : 'bg-surface-container-highest'}`}>
                 <div className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-all ${offlineMode ? 'right-1' : 'left-1'}`} />
               </div>
             </div>
 
-            <div className={`p-6 rounded-2xl bg-slate-950 border border-slate-800 transition-opacity ${offlineMode ? 'opacity-30 pointer-events-none' : ''}`}>
+            <div className={`p-6 rounded-2xl bg-surface-container-low border border-outline-variant transition-opacity ${offlineMode ? 'opacity-30 pointer-events-none' : ''}`}>
               <div className="flex justify-between items-center mb-4">
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">Erro Intermitente</span>
-                <span className="text-2xl font-black text-orange-500">{errorProb}%</span>
+                <span className="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Erro Intermitente</span>
+                <span className="text-2xl font-black text-warning">{errorProb}%</span>
               </div>
               <input 
                 type="range" 
@@ -232,21 +232,21 @@ export default function ChaosLabPage() {
                 step="5"
                 value={errorProb}
                 onChange={(e) => setErrorProb(parseInt(e.target.value, 10))}
-                className="w-full h-2 bg-slate-800 rounded-full appearance-none cursor-pointer accent-orange-500"
+                className="w-full h-2 bg-surface-container rounded-full appearance-none cursor-pointer accent-warning"
               />
             </div>
           </div>
         </div>
 
         {/* Default Behavior */}
-        <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl relative">
+        <div className="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-3xl p-8 shadow-2xl relative">
           <div className="flex items-center gap-4 mb-8">
-            <div className="p-3 bg-blue-500/10 rounded-xl">
-              <Zap className="w-6 h-6 text-blue-500" />
+            <div className="p-3 bg-primary-container rounded-xl">
+              <Zap className="w-6 h-6 text-primary" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-slate-100">Fallback de Comportamento</h2>
-              <p className="text-xs text-slate-500">Configuração para cartões sem perfil individual</p>
+              <h2 className="text-xl font-bold text-on-surface">Fallback de Comportamento</h2>
+              <p className="text-xs text-on-surface-variant">Configuração para cartões sem perfil individual</p>
             </div>
           </div>
 
@@ -255,7 +255,7 @@ export default function ChaosLabPage() {
               value={defaultRc}
               onChange={setDefaultRc}
             />
-            <p className="text-[10px] text-slate-500 mt-4 leading-relaxed italic">
+            <p className="text-[10px] text-on-surface-variant mt-4 leading-relaxed italic">
               * Este código de resposta será utilizado como padrão para qualquer transação que não possua uma regra de caos específica definida no cadastro do cartão.
             </p>
           </div>
@@ -263,12 +263,12 @@ export default function ChaosLabPage() {
       </div>
 
       {/* Global Action Bar */}
-      <div className="fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-4xl bg-slate-900/80 backdrop-blur-xl border border-white/10 p-4 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-50 flex items-center justify-between">
+      <div className="fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-4xl bg-surface-container-lowest backdrop-blur-xl border border-outline-variant p-4 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-50 flex items-center justify-between">
         <div className="flex items-center gap-4 px-4">
-          <div className="w-3 h-3 rounded-full bg-orange-500 animate-ping" />
+          <div className="w-3 h-3 rounded-full bg-warning animate-ping" />
           <div>
-            <p className="text-xs font-bold text-slate-100 uppercase tracking-widest">Propagação Instantânea</p>
-            <p className="text-[10px] text-slate-500">As regras afetam o Motor C++ em tempo real.</p>
+            <p className="text-xs font-bold text-on-surface uppercase tracking-widest">Propagação Instantânea</p>
+            <p className="text-[10px] text-on-surface-variant">As regras afetam o Motor C++ em tempo real.</p>
           </div>
         </div>
         
@@ -281,7 +281,7 @@ export default function ChaosLabPage() {
               setDefaultRc('00');
               toast.success('Parâmetros de caos resetados localmente. Clique em Aplicar para propagar.');
             }}
-            className="px-6 py-3 rounded-2xl font-bold text-slate-400 hover:text-white hover:bg-white/5 transition-all flex items-center gap-2"
+            className="px-6 py-3 rounded-2xl font-bold text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all flex items-center gap-2"
           >
             <RefreshCw className="w-5 h-5" />
             Resetar
@@ -290,7 +290,7 @@ export default function ChaosLabPage() {
           <button 
             onClick={handleSave}
             disabled={mutation.isPending}
-            className="bg-orange-600 hover:bg-orange-500 text-white px-8 py-3 rounded-2xl font-bold transition-all flex items-center gap-3 shadow-lg shadow-orange-600/20 active:scale-95 disabled:opacity-50"
+            className="bg-warning hover:bg-warning/90 text-white px-8 py-3 rounded-2xl font-bold transition-all flex items-center gap-3 shadow-lg shadow-sm active:scale-95 disabled:opacity-50"
           >
             {mutation.isPending ? (
               <RefreshCw className="w-5 h-5 animate-spin" />

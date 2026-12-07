@@ -23,16 +23,16 @@ export default async function NetworkLogPage() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
-      <div className="border-b border-slate-800 pb-6 mb-8">
-        <h1 className="text-2xl font-bold text-slate-100 flex items-center gap-3 font-mono">
-          <Terminal className="w-6 h-6 text-emerald-500" />
+      <div className="border-b border-outline-variant pb-6 mb-8">
+        <h1 className="text-2xl font-bold text-on-surface flex items-center gap-3 font-mono">
+          <Terminal className="w-6 h-6 text-success" />
           Live Feed ISO 8583
         </h1>
-        <p className="text-slate-500 font-mono text-sm mt-1">Monitoramento em tempo real de requisições de autorização.</p>
+        <p className="text-on-surface-variant font-mono text-sm mt-1">Monitoramento em tempo real de requisições de autorização.</p>
       </div>
 
       {error && (
-        <div className="bg-red-500/10 border border-red-500/20 text-red-400 rounded-lg p-4 font-mono text-sm">
+        <div className="bg-error-container border border-error/40 text-error rounded-lg p-4 font-mono text-sm">
           <p className="font-bold flex items-center gap-2">
             <Terminal className="w-4 h-4" /> ERROR: FALHA NA COMUNICAÇÃO COM A API
           </p>

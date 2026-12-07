@@ -42,19 +42,19 @@ export default function CreateCardForm() {
     <>
       <button 
         onClick={() => setIsOpen(true)}
-        className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+        className="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg font-medium transition-colors"
       >
         Novo Cartão
       </button>
 
       {isOpen && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-scrim/40 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-xl p-6 w-full max-w-md shadow-xl">
-            <h3 className="text-xl font-semibold mb-4 text-slate-800">Gerar Novo Cartão</h3>
+            <h3 className="text-xl font-semibold mb-4 text-outline">Gerar Novo Cartão</h3>
             
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label htmlFor="cardholderName" className="block text-sm font-medium text-slate-700 mb-1">
+                <label htmlFor="cardholderName" className="block text-sm font-medium text-outline mb-1">
                   Nome do Titular
                 </label>
                 <input 
@@ -62,13 +62,13 @@ export default function CreateCardForm() {
                   id="cardholderName" 
                   name="cardholderName" 
                   required 
-                  className="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full border border-outline rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary/40"
                   placeholder="Ex: João Silva"
                 />
               </div>
               
               <div>
-                <label htmlFor="binNumber" className="block text-sm font-medium text-slate-700 mb-1">
+                <label htmlFor="binNumber" className="block text-sm font-medium text-outline mb-1">
                   BIN (6 dígitos)
                 </label>
                 <input 
@@ -78,7 +78,7 @@ export default function CreateCardForm() {
                   required
                   maxLength={6}
                   pattern="[0-9]{6}"
-                  className="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full border border-outline rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary/40"
                   placeholder="Ex: 411111"
                 />
               </div>
@@ -87,14 +87,14 @@ export default function CreateCardForm() {
                 <button 
                   type="button" 
                   onClick={() => setIsOpen(false)}
-                  className="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg font-medium transition-colors"
+                  className="px-4 py-2 text-on-surface-variant hover:bg-surface-container rounded-lg font-medium transition-colors"
                 >
                   Cancelar
                 </button>
                 <button 
                   type="submit" 
                   disabled={isSubmitting}
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors disabled:opacity-50"
+                  className="px-4 py-2 bg-primary hover:bg-primary/90 text-white rounded-lg font-medium transition-colors disabled:opacity-50"
                 >
                   {isSubmitting ? 'Gerando...' : 'Gerar Cartão'}
                 </button>

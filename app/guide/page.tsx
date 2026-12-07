@@ -3,17 +3,17 @@ import { BookOpen, Building2, Hash, CreditCard, Terminal, PlayCircle } from 'luc
 export default function GuidePage() {
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-12">
-      <div className="border-b border-slate-800 pb-6">
-        <h1 className="text-3xl font-bold text-slate-100 flex items-center gap-3">
-          <BookOpen className="w-8 h-8 text-blue-500" />
+      <div className="border-b border-outline-variant pb-6">
+        <h1 className="text-3xl font-bold text-on-surface flex items-center gap-3">
+          <BookOpen className="w-8 h-8 text-primary" />
           Guia de Uso e Configuração
         </h1>
-        <p className="text-slate-400 mt-2 text-lg">
+        <p className="text-on-surface-variant mt-2 text-lg">
           Siga este passo a passo para configurar o seu ambiente de testes no VisaNet Smart Dashboard, conectando os Emissores aos Cartões de Teste para rotear transações ISO 8583 com sucesso.
         </p>
       </div>
 
-      <div className="relative w-full bg-slate-900 border border-slate-800 rounded-xl p-10 mb-8 overflow-hidden flex items-center justify-between px-12">
+      <div className="relative w-full bg-surface-container-lowest border border-outline-variant rounded-xl p-10 mb-8 overflow-hidden flex items-center justify-between px-12">
         <style dangerouslySetInnerHTML={{__html: `
           @keyframes req-travel {
             0% { left: 12%; opacity: 0; }
@@ -39,74 +39,74 @@ export default function GuidePage() {
         `}} />
 
         {/* The Path */}
-        <div className="absolute top-1/2 left-16 right-16 h-0.5 bg-slate-800 -translate-y-1/2 z-0" />
+        <div className="absolute top-1/2 left-16 right-16 h-0.5 bg-surface-container -translate-y-1/2 z-0" />
 
         {/* The Moving Packet - Request */}
         <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-10 animate-req flex items-center justify-center">
-          <div className="w-3 h-3 bg-purple-500 rounded-full shadow-[0_0_15px_rgba(168,85,247,0.8)]" />
-          <span className="absolute -top-6 text-[10px] font-bold text-purple-400 font-mono tracking-widest bg-slate-900 px-1">ISO:0200</span>
+          <div className="w-3 h-3 bg-secondary rounded-full shadow-sm" />
+          <span className="absolute -top-6 text-[10px] font-bold text-secondary font-mono tracking-widest bg-surface-container-lowest px-1">ISO:0200</span>
         </div>
 
         {/* The Moving Packet - Response */}
         <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-10 animate-res flex items-center justify-center">
-          <div className="w-3 h-3 bg-emerald-500 rounded-full shadow-[0_0_15px_rgba(16,185,129,0.8)]" />
-          <span className="absolute top-4 text-[10px] font-bold text-emerald-400 font-mono tracking-widest bg-slate-900 px-1">ISO:0210</span>
+          <div className="w-3 h-3 bg-success rounded-full shadow-sm" />
+          <span className="absolute top-4 text-[10px] font-bold text-success font-mono tracking-widest bg-surface-container-lowest px-1">ISO:0210</span>
         </div>
 
         {/* Nodes */}
         <div className="relative z-20 flex flex-col items-center gap-3">
-          <div className="w-14 h-14 rounded-full bg-slate-950 border-2 border-slate-600 flex items-center justify-center shadow-[0_0_20px_rgba(255,255,255,0.05)]">
-            <CreditCard className="w-6 h-6 text-slate-300" />
+          <div className="w-14 h-14 rounded-full bg-surface-container-low border-2 border-outline flex items-center justify-center shadow-sm">
+            <CreditCard className="w-6 h-6 text-on-surface" />
           </div>
           <div className="text-center">
-            <span className="text-[11px] font-bold text-slate-300 font-mono uppercase block">1. Terminal</span>
-            <span className="text-[9px] text-slate-500 font-mono">Maquininha</span>
+            <span className="text-[11px] font-bold text-on-surface font-mono uppercase block">1. Terminal</span>
+            <span className="text-[9px] text-on-surface-variant font-mono">Maquininha</span>
           </div>
         </div>
 
         <div className="relative z-20 flex flex-col items-center gap-3">
-          <div className="w-16 h-16 rounded-full bg-slate-950 border-2 border-blue-500/50 flex items-center justify-center shadow-[0_0_20px_rgba(59,130,246,0.2)]">
-            <Hash className="w-7 h-7 text-blue-400" />
+          <div className="w-16 h-16 rounded-full bg-surface-container-low border-2 border-primary/40 flex items-center justify-center shadow-sm">
+            <Hash className="w-7 h-7 text-primary" />
           </div>
           <div className="text-center">
-            <span className="text-[11px] font-bold text-slate-300 font-mono uppercase block">2. VisaNet</span>
-            <span className="text-[9px] text-slate-500 font-mono">Switcher / BIN</span>
+            <span className="text-[11px] font-bold text-on-surface font-mono uppercase block">2. VisaNet</span>
+            <span className="text-[9px] text-on-surface-variant font-mono">Switcher / BIN</span>
           </div>
         </div>
 
         <div className="relative z-20 flex flex-col items-center gap-3">
-          <div className="w-16 h-16 rounded-full bg-slate-950 border-2 border-amber-500/50 flex items-center justify-center shadow-[0_0_20px_rgba(245,158,11,0.2)]">
-            <Terminal className="w-7 h-7 text-amber-400" />
+          <div className="w-16 h-16 rounded-full bg-surface-container-low border-2 border-warning/40 flex items-center justify-center shadow-sm">
+            <Terminal className="w-7 h-7 text-warning" />
           </div>
           <div className="text-center">
-            <span className="text-[11px] font-bold text-slate-300 font-mono uppercase block">3. Gateway</span>
-            <span className="text-[9px] text-slate-500 font-mono">Kafka / API</span>
+            <span className="text-[11px] font-bold text-on-surface font-mono uppercase block">3. Gateway</span>
+            <span className="text-[9px] text-on-surface-variant font-mono">Kafka / API</span>
           </div>
         </div>
 
         <div className="relative z-20 flex flex-col items-center gap-3">
-          <div className="w-16 h-16 rounded-full bg-slate-950 border-2 border-purple-500/50 flex items-center justify-center shadow-[0_0_20px_rgba(168,85,247,0.2)] animate-proc">
-            <Building2 className="w-7 h-7 text-purple-400" />
+          <div className="w-16 h-16 rounded-full bg-surface-container-low border-2 border-secondary/40 flex items-center justify-center shadow-sm animate-proc">
+            <Building2 className="w-7 h-7 text-secondary" />
           </div>
           <div className="text-center">
-            <span className="text-[11px] font-bold text-slate-300 font-mono uppercase block">4. Emissor</span>
-            <span className="text-[9px] text-slate-500 font-mono">Autorizador</span>
+            <span className="text-[11px] font-bold text-on-surface font-mono uppercase block">4. Emissor</span>
+            <span className="text-[9px] text-on-surface-variant font-mono">Autorizador</span>
           </div>
         </div>
       </div>
 
       {/* Step 1 */}
-      <section className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm">
+      <section className="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
         <div className="flex items-center gap-3 mb-4">
-          <div className="bg-purple-500/20 p-2 rounded-lg border border-purple-500/30">
-            <Building2 className="w-5 h-5 text-purple-400" />
+          <div className="bg-secondary-container p-2 rounded-lg border border-secondary/40">
+            <Building2 className="w-5 h-5 text-secondary" />
           </div>
-          <h2 className="text-xl font-bold text-slate-200">1. Aba Emissores (Criando o Banco)</h2>
+          <h2 className="text-xl font-bold text-on-surface">1. Aba Emissores (Criando o Banco)</h2>
         </div>
-        <p className="text-slate-400 mb-4">
+        <p className="text-on-surface-variant mb-4">
           Tudo começa na tela de Emissores. Aqui você cria os "Bancos" que vão aprovar ou negar as compras.
         </p>
-        <ul className="space-y-3 text-sm text-slate-300 ml-4 list-disc marker:text-purple-500">
+        <ul className="space-y-3 text-sm text-on-surface ml-4 list-disc marker:text-secondary">
           <li>No menu lateral esquerdo, clique em <strong>Emissores</strong>.</li>
           <li>Você verá uma tabela com todos os bancos disponíveis. Para adicionar um novo, clique no botão roxo superior <strong>Novo Emissor</strong>.</li>
           <li>Preencha o nome do banco (Ex: <em>Banco Orion</em>), defina um ID curto (Ex: <em>ORION</em>) e escolha como ele se conecta.</li>
@@ -115,17 +115,17 @@ export default function GuidePage() {
       </section>
 
       {/* Step 2 */}
-      <section className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm">
+      <section className="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
         <div className="flex items-center gap-3 mb-4">
-          <div className="bg-blue-500/20 p-2 rounded-lg border border-blue-500/30">
-            <Hash className="w-5 h-5 text-blue-400" />
+          <div className="bg-primary-container p-2 rounded-lg border border-primary/40">
+            <Hash className="w-5 h-5 text-primary" />
           </div>
-          <h2 className="text-xl font-bold text-slate-200">2. Aba Switching (Cadastrando o BIN)</h2>
+          <h2 className="text-xl font-bold text-on-surface">2. Aba Switching (Cadastrando o BIN)</h2>
         </div>
-        <p className="text-slate-400 mb-4">
+        <p className="text-on-surface-variant mb-4">
           Agora precisamos dizer ao sistema quais cartões pertencem ao banco que você acabou de criar. Fazemos isso através do BIN (os 6 primeiros números do cartão).
         </p>
-        <ul className="space-y-3 text-sm text-slate-300 ml-4 list-disc marker:text-blue-500">
+        <ul className="space-y-3 text-sm text-on-surface ml-4 list-disc marker:text-primary">
           <li>Navegue até a aba <strong>Switching (BINs)</strong> no menu.</li>
           <li>Clique no botão <strong>Configurar Novo BIN</strong>.</li>
           <li>Digite os 6 primeiros números que vão representar os cartões desse banco (Ex: <em>400102</em>).</li>
@@ -135,17 +135,17 @@ export default function GuidePage() {
       </section>
 
       {/* Step 3 */}
-      <section className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm">
+      <section className="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
         <div className="flex items-center gap-3 mb-4">
-          <div className="bg-emerald-500/20 p-2 rounded-lg border border-emerald-500/30">
-            <CreditCard className="w-5 h-5 text-emerald-400" />
+          <div className="bg-success-container p-2 rounded-lg border border-success/40">
+            <CreditCard className="w-5 h-5 text-success" />
           </div>
-          <h2 className="text-xl font-bold text-slate-200">3. Aba Simulador de Cartões (O Teste)</h2>
+          <h2 className="text-xl font-bold text-on-surface">3. Aba Simulador de Cartões (O Teste)</h2>
         </div>
-        <p className="text-slate-400 mb-4">
+        <p className="text-on-surface-variant mb-4">
           É aqui que a brincadeira começa. Vamos gerar um cartão falso e simular situações reais do dia a dia.
         </p>
-        <ul className="space-y-3 text-sm text-slate-300 ml-4 list-disc marker:text-emerald-500">
+        <ul className="space-y-3 text-sm text-on-surface ml-4 list-disc marker:text-success">
           <li>Acesse a tela <strong>Simulador de Cartões</strong>.</li>
           <li>Ao adicionar um cartão, certifique-se de que os 6 primeiros números batem com o BIN cadastrado no Passo 2.</li>
           <li>O cartão aparecerá na tela no formato visual de um cartão de crédito.</li>
@@ -154,17 +154,17 @@ export default function GuidePage() {
       </section>
 
       {/* Step 4 */}
-      <section className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm">
+      <section className="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
         <div className="flex items-center gap-3 mb-4">
-          <div className="bg-amber-500/20 p-2 rounded-lg border border-amber-500/30">
-            <Terminal className="w-5 h-5 text-amber-400" />
+          <div className="bg-warning-container p-2 rounded-lg border border-warning/40">
+            <Terminal className="w-5 h-5 text-warning" />
           </div>
-          <h2 className="text-xl font-bold text-slate-200">4. Aba Monitor de Tráfego (Log de Rede)</h2>
+          <h2 className="text-xl font-bold text-on-surface">4. Aba Monitor de Tráfego (Log de Rede)</h2>
         </div>
-        <p className="text-slate-400 mb-4">
+        <p className="text-on-surface-variant mb-4">
           Enquanto as compras acontecem no sistema (ou quando você dispara um teste), você pode acompanhar tudo como um radar de tráfego.
         </p>
-        <ul className="space-y-3 text-sm text-slate-300 ml-4 list-disc marker:text-amber-500">
+        <ul className="space-y-3 text-sm text-on-surface ml-4 list-disc marker:text-warning">
           <li>Deixe a aba <strong>Monitor de Tráfego</strong> aberta.</li>
           <li>Toda transação que passar pela VisaNet aparecerá em tempo real na tabela principal.</li>
           <li>Você verá o status imediato (Aprovado com a bolinha verde, ou Negado com a bolinha vermelha).</li>
@@ -173,17 +173,17 @@ export default function GuidePage() {
       </section>
 
       {/* Step 5 */}
-      <section className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm">
+      <section className="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
         <div className="flex items-center gap-3 mb-4">
-          <div className="bg-slate-500/20 p-2 rounded-lg border border-slate-500/30">
-            <PlayCircle className="w-5 h-5 text-slate-400" />
+          <div className="bg-surface-container-high p-2 rounded-lg border border-outline-variant">
+            <PlayCircle className="w-5 h-5 text-on-surface-variant" />
           </div>
-          <h2 className="text-xl font-bold text-slate-200">5. Dashboard e Fechamento</h2>
+          <h2 className="text-xl font-bold text-on-surface">5. Dashboard e Fechamento</h2>
         </div>
-        <p className="text-slate-400 mb-4">
+        <p className="text-on-surface-variant mb-4">
           Para finalizar o ciclo do dia a dia de pagamentos, existem duas telas focadas em gestão de alto nível.
         </p>
-        <ul className="space-y-3 text-sm text-slate-300 ml-4 list-disc marker:text-slate-500">
+        <ul className="space-y-3 text-sm text-on-surface ml-4 list-disc marker:text-on-surface-variant">
           <li><strong>Dashboard Principal:</strong> A primeira tela do sistema exibe gráficos dinâmicos. Nela, você visualiza em tempo real o Volume Financeiro das transações que processamos hoje e a Taxa de Aprovação geral da rede.</li>
           <li><strong>Fechamento de Lote:</strong> No fim do dia, acesse esta aba para consultar todos os lotes compensados e visualizar relatórios financeiros das conciliações processadas entre as bandeiras.</li>
         </ul>

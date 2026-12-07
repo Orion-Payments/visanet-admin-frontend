@@ -54,9 +54,9 @@ export default function Home() {
 
   // Lógica de cores dinâmica para Taxa de Aprovação
   const getApprovalColor = (rate: number) => {
-    if (rate >= 90) return 'text-emerald-500';
-    if (rate >= 80) return 'text-yellow-500';
-    return 'text-red-500';
+    if (rate >= 90) return 'text-success';
+    if (rate >= 80) return 'text-warning';
+    return 'text-error';
   };
 
   // Simulate real-time chart data update
@@ -76,17 +76,17 @@ export default function Home() {
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-100 font-mono tracking-tight">System Overview</h1>
-          <p className="text-slate-500 font-mono text-sm mt-1 uppercase tracking-tighter">Métricas reais em sincronia com o Motor C++</p>
+          <h1 className="text-[28px] font-normal text-on-surface tracking-tight">Visão geral</h1>
+          <p className="text-on-surface-variant text-sm mt-1">Métricas reais do gateway VisaNet (motor C++), atualizadas a cada 15 s.</p>
         </div>
         
-        <div className="bg-slate-900 border border-slate-800 rounded-lg p-4 w-full sm:w-72 shadow-lg flex flex-col gap-2">
+        <div className="m3-card p-4 w-full sm:w-80 flex flex-col gap-2">
           <div className="flex justify-between items-center mb-1">
-            <span className="text-xs font-mono text-slate-400 flex items-center gap-2">
-              <Zap className="w-3 h-3 text-amber-500" />
-              Network Latency
+            <span className="text-sm font-medium text-on-surface flex items-center gap-2">
+              <Zap className="w-4 h-4 text-tertiary" />
+              Latência de rede
             </span>
-            <span className="text-xs font-mono text-amber-500">{latency}ms</span>
+            <span className="rounded-full bg-tertiary-container px-2 py-0.5 text-xs font-mono font-medium text-on-tertiary-container">{latency} ms</span>
           </div>
           <input 
             type="range" 
@@ -94,7 +94,7 @@ export default function Home() {
             max="2000" 
             value={latency} 
             onChange={(e) => setLatency(Number(e.target.value))}
-            className="w-full accent-amber-500 bg-slate-800 h-1 rounded-lg appearance-none cursor-pointer"
+            className="w-full accent-secondary cursor-pointer"
           />
         </div>
       </div>
@@ -106,7 +106,7 @@ export default function Home() {
           icon={ActivitySquare} 
           trend="Status Normal" 
           trendUp={true} 
-          colorClass="text-emerald-500"
+          colorClass="text-success"
         />
         <MetricCard 
           title="Total Transações (24h)" 
@@ -114,7 +114,7 @@ export default function Home() {
           icon={ActivitySquare} 
           trend={`${Math.abs(stats?.percentageChange || 0)}% vs ontem`} 
           trendUp={(stats?.percentageChange || 0) >= 0} 
-          colorClass="text-blue-500"
+          colorClass="text-primary"
           isLoading={isStatsLoading && !stats}
         />
         <MetricCard 
@@ -132,43 +132,46 @@ export default function Home() {
           icon={XCircle} 
           trend={topError ? `Top: RC ${topError.responseCode} (${topError.issuerId})` : 'Nenhum erro crítico detectado'} 
           trendUp={totalErrors === 0} 
-          colorClass="text-red-500"
+          colorClass="text-error"
           isLoading={isErrorsLoading && !errors}
           onClick={() => router.push('/network-log?status=FAILED')}
         />
       </div>
 
-      <div className="bg-slate-900 border border-slate-800 rounded-xl shadow-lg p-6">
+      <div className="m3-card p-6">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-slate-100 font-mono text-sm tracking-widest uppercase">Volume de Transações (TPS)</h3>
+          <div>
+            <h3 className="text-lg font-medium text-on-surface">Volume de transações</h3>
+            <p className="text-xs text-on-surface-variant">Transações por segundo (TPS)</p>
+          </div>
           <div className="flex items-center gap-4">
-            <span className="flex items-center gap-2 text-[10px] font-bold text-slate-500 font-mono">
+            <span className="flex items-center gap-2 rounded-full bg-success-container px-3 py-1 text-xs font-medium text-on-success-container">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-success"></span>
               </span>
-              LIVE
+              Ao vivo
             </span>
           </div>
         </div>
         <div className="h-72 w-full">
           {mounted && (
-            <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
+            <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0} initialDimension={{ width: 800, height: 288 }}>
             <AreaChart data={data}>
               <defs>
                 <linearGradient id="colorVolume" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3}/>
-                  <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
+                  <stop offset="5%" stopColor="#1434cb" stopOpacity={0.25}/>
+                  <stop offset="95%" stopColor="#1434cb" stopOpacity={0}/>
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
-              <XAxis dataKey="time" stroke="#475569" fontSize={12} tickLine={false} axisLine={false} />
-              <YAxis stroke="#475569" fontSize={12} tickLine={false} axisLine={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e4e7f1" vertical={false} />
+              <XAxis dataKey="time" stroke="#767684" fontSize={12} tickLine={false} axisLine={false} />
+              <YAxis stroke="#767684" fontSize={12} tickLine={false} axisLine={false} />
               <Tooltip 
-                contentStyle={{ backgroundColor: '#0f172a', borderColor: '#1e293b', color: '#f1f5f9', fontFamily: 'monospace', fontSize: '12px' }}
-                itemStyle={{ color: '#60a5fa' }}
+                contentStyle={{ backgroundColor: '#ffffff', borderColor: '#c6c6d6', borderRadius: 12, color: '#1a1b22', fontSize: '12px', boxShadow: '0 2px 6px rgba(14,18,82,0.12)' }}
+                itemStyle={{ color: '#1434cb' }}
               />
-              <Area type="monotone" dataKey="volume" stroke="#3b82f6" strokeWidth={2} fillOpacity={1} fill="url(#colorVolume)" />
+              <Area type="monotone" dataKey="volume" stroke="#1434cb" strokeWidth={2} fillOpacity={1} fill="url(#colorVolume)" />
             </AreaChart>
           </ResponsiveContainer>
           )}

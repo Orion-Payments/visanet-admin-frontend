@@ -15,9 +15,9 @@ export function ChaosGauge({ label, value, unit, max, color, description }: Chao
   const offset = strokeDasharray - (percentage / 100) * strokeDasharray;
 
   return (
-    <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex flex-col items-center justify-center relative overflow-hidden group">
+    <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 flex flex-col items-center justify-center relative overflow-hidden group">
       <div className="text-center mb-4">
-        <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">{label}</span>
+        <span className="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">{label}</span>
       </div>
       
       <div className="relative flex items-center justify-center w-40 h-40">
@@ -27,7 +27,7 @@ export function ChaosGauge({ label, value, unit, max, color, description }: Chao
             cx="80"
             cy="80"
             r="70"
-            className="stroke-slate-800"
+            className="stroke-outline"
             strokeWidth="8"
             fill="transparent"
           />
@@ -49,14 +49,14 @@ export function ChaosGauge({ label, value, unit, max, color, description }: Chao
         </svg>
         
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-3xl font-black text-slate-100 tabular-nums">
+          <span className="text-3xl font-black text-on-surface tabular-nums">
             {value.toLocaleString()}
           </span>
-          <span className="text-[10px] font-bold text-slate-500 uppercase">{unit}</span>
+          <span className="text-[10px] font-bold text-on-surface-variant uppercase">{unit}</span>
         </div>
       </div>
 
-      <p className="text-[10px] text-slate-500 mt-4 text-center leading-tight">
+      <p className="text-[10px] text-on-surface-variant mt-4 text-center leading-tight">
         {description}
       </p>
 

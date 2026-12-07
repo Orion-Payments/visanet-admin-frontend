@@ -26,15 +26,15 @@ export function GlobalHotkey() {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[100] flex items-start justify-center pt-24 p-4" onClick={() => setIsOpen(false)}>
-      <div className="bg-slate-900 border border-slate-700 w-full max-w-xl rounded-xl shadow-2xl overflow-hidden font-mono" onClick={e => e.stopPropagation()}>
-        <div className="flex items-center px-4 py-3 border-b border-slate-800">
-          <Search className="w-5 h-5 text-slate-500 mr-3" />
+    <div className="fixed inset-0 bg-scrim/40 backdrop-blur-sm z-[100] flex items-start justify-center pt-24 p-4" onClick={() => setIsOpen(false)}>
+      <div className="bg-surface-container-lowest border border-outline-variant w-full max-w-xl rounded-xl shadow-2xl overflow-hidden font-mono" onClick={e => e.stopPropagation()}>
+        <div className="flex items-center px-4 py-3 border-b border-outline-variant">
+          <Search className="w-5 h-5 text-on-surface-variant mr-3" />
           <input 
             type="text" 
             autoFocus
             placeholder="Search cards, BINs, or TXN IDs..."
-            className="flex-1 bg-transparent border-none outline-none text-slate-200 placeholder:text-slate-600"
+            className="flex-1 bg-transparent border-none outline-none text-on-surface placeholder:text-outline"
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
                 // Mock search logic
@@ -48,20 +48,20 @@ export function GlobalHotkey() {
               }
             }}
           />
-          <span className="text-xs text-slate-500 bg-slate-800 px-1.5 py-0.5 rounded ml-3">ESC</span>
+          <span className="text-xs text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded ml-3">ESC</span>
         </div>
-        <div className="p-2 text-xs text-slate-500">
-          <div className="px-3 py-2 hover:bg-slate-800 rounded cursor-pointer flex justify-between" onClick={() => { setIsOpen(false); router.push('/cards'); }}>
+        <div className="p-2 text-xs text-on-surface-variant">
+          <div className="px-3 py-2 hover:bg-surface-container rounded cursor-pointer flex justify-between" onClick={() => { setIsOpen(false); router.push('/cards'); }}>
             <span>Go to Smart Cards</span>
-            <span className="text-slate-600">Inventory</span>
+            <span className="text-outline">Inventory</span>
           </div>
-          <div className="px-3 py-2 hover:bg-slate-800 rounded cursor-pointer flex justify-between" onClick={() => { setIsOpen(false); router.push('/network-log'); }}>
+          <div className="px-3 py-2 hover:bg-surface-container rounded cursor-pointer flex justify-between" onClick={() => { setIsOpen(false); router.push('/network-log'); }}>
             <span>Go to Live Feed</span>
-            <span className="text-slate-600">Monitoring</span>
+            <span className="text-outline">Monitoring</span>
           </div>
-          <div className="px-3 py-2 hover:bg-slate-800 rounded cursor-pointer flex justify-between" onClick={() => { setIsOpen(false); router.push('/chaos-lab'); }}>
+          <div className="px-3 py-2 hover:bg-surface-container rounded cursor-pointer flex justify-between" onClick={() => { setIsOpen(false); router.push('/chaos-lab'); }}>
             <span>Go to Chaos Lab</span>
-            <span className="text-slate-600">Testing</span>
+            <span className="text-outline">Testing</span>
           </div>
         </div>
       </div>
