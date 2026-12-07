@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Material Design 3 Design Tokens (VisaNet Enterprise Console)
+   Primary seed: #0B57D0 (Financial / Cloud Blue)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* M3 Primary */
+  --md-sys-color-primary: #0b57d0;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #d3e3fd;
+  --md-sys-color-on-primary-container: #041e49;
+
+  /* M3 Secondary */
+  --md-sys-color-secondary: #00639b;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #c2e7ff;
+  --md-sys-color-on-secondary-container: #001d35;
+
+  /* M3 Tertiary */
+  --md-sys-color-tertiary: #146c2e;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #c4eed0;
+  --md-sys-color-on-tertiary-container: #072711;
+
+  /* M3 Error */
+  --md-sys-color-error: #b3261e;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #f9dedc;
+  --md-sys-color-on-error-container: #410e0b;
+
+  /* M3 Surface Hierarchy */
+  --md-sys-color-background: #f8f9fa;
+  --md-sys-color-on-background: #1f1f1f;
+  --md-sys-color-surface: #f8f9fa;
+  --md-sys-color-surface-dim: #dadce0;
+  --md-sys-color-surface-bright: #ffffff;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f1f3f4;
+  --md-sys-color-surface-container: #e8eaed;
+  --md-sys-color-surface-container-high: #e1e3e6;
+  --md-sys-color-surface-container-highest: #d7dade;
+
+  --md-sys-color-on-surface: #1f1f1f;
+  --md-sys-color-on-surface-variant: #444746;
+  --md-sys-color-outline: #747775;
+  --md-sys-color-outline-variant: #c4c7c5;
+
+  /* Semantic Status Tokens */
+  --app-success: #146c2e;
+  --app-success-container: #e6f4ea;
+  --app-on-success-container: #0d652d;
+
+  --app-warning: #b06000;
+  --app-warning-container: #fef7e0;
+  --app-on-warning-container: #7a4100;
+
+  --app-info: #0b57d0;
+  --app-info-container: #e8f0fe;
+  --app-on-info-container: #174ea6;
+
+  /* Typography */
+  --md-ref-typeface-brand: var(--font-sans), "Roboto", system-ui, -apple-system, sans-serif;
+  --md-ref-typeface-plain: var(--font-sans), "Roboto", system-ui, -apple-system, sans-serif;
+  --md-sys-typescale-body-font: var(--font-sans), "Roboto", system-ui, sans-serif;
+
+  /* Component-specific overrides */
+  --md-filled-button-container-shape: 9999px;
+  --md-outlined-button-container-shape: 9999px;
+  --md-text-button-container-shape: 9999px;
+  --md-filled-tonal-button-container-shape: 9999px;
+  --md-outlined-text-field-container-shape: 8px;
+  --md-outlined-select-text-field-container-shape: 8px;
+  --md-dialog-container-color: var(--md-sys-color-surface-container-lowest);
+  --md-dialog-headline-color: var(--md-sys-color-on-surface);
+  --md-dialog-supporting-text-color: var(--md-sys-color-on-surface-variant);
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --md-sys-color-primary: #a8c7fa;
+  --md-sys-color-on-primary: #062e6f;
+  --md-sys-color-primary-container: #0842a0;
+  --md-sys-color-on-primary-container: #d3e3fd;
+
+  --md-sys-color-secondary: #7fcfff;
+  --md-sys-color-on-secondary: #003355;
+  --md-sys-color-secondary-container: #004a77;
+  --md-sys-color-on-secondary-container: #c2e7ff;
+
+  --md-sys-color-tertiary: #6dd58c;
+  --md-sys-color-on-tertiary: #0a3818;
+  --md-sys-color-tertiary-container: #0f5223;
+  --md-sys-color-on-tertiary-container: #c4eed0;
+
+  --md-sys-color-error: #f2b8b5;
+  --md-sys-color-on-error: #601410;
+  --md-sys-color-error-container: #8c1d18;
+  --md-sys-color-on-error-container: #f9dedc;
+
+  --md-sys-color-background: #111318;
+  --md-sys-color-on-background: #e3e3e3;
+  --md-sys-color-surface: #111318;
+  --md-sys-color-surface-dim: #111318;
+  --md-sys-color-surface-bright: #37393e;
+  --md-sys-color-surface-container-lowest: #0c0e13;
+  --md-sys-color-surface-container-low: #191c22;
+  --md-sys-color-surface-container: #1e2128;
+  --md-sys-color-surface-container-high: #282c34;
+  --md-sys-color-surface-container-highest: #333740;
+
+  --md-sys-color-on-surface: #e3e3e3;
+  --md-sys-color-on-surface-variant: #c4c7c5;
+  --md-sys-color-outline: #8e918f;
+  --md-sys-color-outline-variant: #444746;
+
+  --app-success: #6dd58c;
+  --app-success-container: #0f5223;
+  --app-on-success-container: #c4eed0;
+
+  --app-warning: #fdd663;
+  --app-warning-container: #5c3a00;
+  --app-on-warning-container: #fef7e0;
+
+  --app-info: #a8c7fa;
+  --app-info-container: #0842a0;
+  --app-on-info-container: #d3e3fd;
+}
+
+/* Base styling */
+body {
+  background-color: var(--md-sys-color-background);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--font-sans), "Roboto", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Material Symbols setup for <md-icon> */
+md-icon {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* M3 Surface Card utility */
+.m3-card {
+  background-color: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 16px;
+}
+
+.m3-card-tonal {
+  background-color: var(--md-sys-color-surface-container-low);
+  border-radius: 16px;
+}
+
+/* Clean Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--md-sys-color-outline-variant);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--md-sys-color-outline);
+}
