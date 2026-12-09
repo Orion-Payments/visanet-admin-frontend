@@ -136,7 +136,8 @@ export default function Base2MonitorPage() {
           <p className="text-sm text-on-surface-variant mt-2 max-w-3xl">
             A Visa simulada recebe a compensação que a adquirente deixa no outbox, agenda a liquidação de cada venda
             (intercâmbio pela tabela da Visa; crédito em D+27, débito no dia, sempre em dia útil) e entrega o arquivo na
-            pasta de entrada da adquirente no dia da liquidação. Atualiza a cada {REFRESH_MS / 1000} s.
+            pasta de entrada da adquirente no dia da liquidação. A apresentação captura a autorização 0100 (é aqui que o
+            portador é cobrado). Atualiza a cada {REFRESH_MS / 1000} s.
           </p>
         </div>
         <div className="flex gap-2 shrink-0">
@@ -161,6 +162,13 @@ export default function Base2MonitorPage() {
       {overview.isError && (
         <div className="bg-error-container border border-error/40 text-error rounded-xl p-4 text-sm flex items-center gap-2">
           <AlertTriangle className="w-4 h-4" /> Sem resposta do visanet-admin-backend (/api/v1/base2). O serviço está no ar?
+        </div>
+      )}
+      {o && o.presentedWithoutAuthorization > 0 && (
+        <div className="bg-warning-container border border-warning/40 text-warning rounded-xl p-4 text-sm flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4" />
+          {o.presentedWithoutAuthorization} venda(s) apresentada(s) na compensação sem autorização aberta. Na Visa real a
+          apresentação sem autorização fica sujeita a chargeback.
         </div>
       )}
       {o && !o.enabled && (
@@ -300,11 +308,12 @@ export default function Base2MonitorPage() {
                     <th className={`${th} text-right`}>Bruto</th>
                     <th className={`${th} text-right`}>Taxa</th>
                     <th className={`${th} text-right`}>Intercâmbio</th>
+                    <th className={th}>Autorização</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-outline-variant">
                   {details.isLoading && (
-                    <tr><td colSpan={8} className={`${td} text-center`}><RefreshCw className="w-4 h-4 animate-spin inline" /></td></tr>
+                    <tr><td colSpan={9} className={`${td} text-center`}><RefreshCw className="w-4 h-4 animate-spin inline" /></td></tr>
                   )}
                   {(details.data ?? []).map((s) => (
                     <tr key={s.id}>
@@ -318,6 +327,11 @@ export default function Base2MonitorPage() {
                       <td className={`${td} text-right`}>{brl(s.grossCents)}</td>
                       <td className={`${td} text-right`}>{Number(s.interchangeRate).toFixed(2)}%</td>
                       <td className={`${td} text-right`}>{brl(s.interchangeCents)}</td>
+                      <td className={td}>
+                        {s.authorizationCaptured
+                          ? <Badge tone="success">capturada</Badge>
+                          : <Badge tone="warning">sem autorização</Badge>}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

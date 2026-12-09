@@ -41,6 +41,8 @@ export interface Base2Overview {
   lastIntake: Base2JobRun | null;
   lastDelivery: Base2JobRun | null;
   failedRunsLast24h: number;
+  /** Vendas apresentadas sem autorização aberta casável (SIM-01: a compensação captura a autorização). */
+  presentedWithoutAuthorization: number;
 }
 
 export interface Base2CalendarDay {
@@ -96,6 +98,8 @@ export interface Base2Settlement {
   status: 'SCHEDULED' | 'DELIVERED';
   clearingFile: string;
   settlementFile: string | null;
+  /** A apresentação capturou a autorização 0100 (dual message). */
+  authorizationCaptured: boolean;
 }
 
 export const base2Service = {
