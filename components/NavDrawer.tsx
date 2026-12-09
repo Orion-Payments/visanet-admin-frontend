@@ -11,7 +11,7 @@ const SECTIONS: { title: string; items: NavItem[] }[] = [
     items: [
       { href: '/', label: 'Dashboard', icon: 'dashboard' },
       { href: '/network-log', label: 'Monitor de Tráfego', icon: 'monitoring' },
-      { href: '/settlements', label: 'Fechamento de Lote', icon: 'receipt_long' },
+      { href: '/settlements', label: 'Liquidação Base II', icon: 'event_available' },
     ],
   },
   {
