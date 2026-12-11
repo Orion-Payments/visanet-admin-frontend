@@ -14,7 +14,7 @@ export default function IssuerTable({ initialIssuers }: { initialIssuers: Issuer
 
   const toggleStatus = async (issuer: Issuer) => {
     try {
-      const updatedIssuer = await issuerService.toggleStatus(issuer.issuerId) as Issuer;
+      const updatedIssuer = await issuerService.toggleStatus(issuer.issuerId) as unknown as Issuer; // interceptor devolve response.data
       setIssuers(issuers.map(i => i.issuerId === issuer.issuerId ? { ...i, isOnline: updatedIssuer.isOnline } : i));
       toast.success(`Emissor ${issuer.name} agora está ${updatedIssuer.isOnline ? 'Online' : 'Offline'}`);
     } catch (error: any) {

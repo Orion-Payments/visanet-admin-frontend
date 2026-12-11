@@ -38,8 +38,9 @@ export default function UnifiedCardManager({ initialCards }: { initialCards: Car
     setIsRefreshing(true);
     try {
       router.refresh();
-      const data = await cardService.getAll();
-      const cardsArray = Array.isArray(data) ? data : (data?.content || []);
+      // O interceptor do apiClient já devolve response.data: lista ou página ({ content })
+      const data: unknown = await cardService.getAll();
+      const cardsArray = Array.isArray(data) ? data : ((data as { content?: unknown[] })?.content || []);
       
       const mappedCards = await Promise.all(cardsArray.map(async (item: any, index: number) => {
         const base = {
