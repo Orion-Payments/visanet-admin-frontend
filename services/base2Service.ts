@@ -43,6 +43,32 @@ export interface Base2Overview {
   failedRunsLast24h: number;
   /** Vendas apresentadas sem autorização aberta casável (SIM-01: a compensação captura a autorização). */
   presentedWithoutAuthorization: number;
+  /** AMMF: lojistas cadastrados na Visa e vendas apresentadas de lojista sem cadastro. */
+  registeredMerchants: number;
+  salesFromUnregisteredMerchants: number;
+}
+
+export interface AmmfMerchant {
+  acquirerBin: string;
+  merchantId: string;
+  visaAmmfId: string;
+  taxId: string;
+  legalName: string | null;
+  city: string | null;
+  state: string | null;
+  mcc: string | null;
+  registeredAt: string;
+  updatedAt: string;
+}
+
+export interface AmmfRejection {
+  id: number;
+  fileName: string;
+  merchantId: string | null;
+  taxId: string | null;
+  legalName: string | null;
+  reasons: string;
+  createdAt: string;
 }
 
 export interface Base2CalendarDay {
@@ -124,6 +150,8 @@ export const base2Service = {
   clearingFiles: (limit = 20): Promise<Base2ClearingFile[]> => apiClient.get('/base2/clearing-files', { params: { limit } }),
   settlementFiles: (limit = 20): Promise<Base2SettlementFile[]> =>
     apiClient.get('/base2/settlement-files', { params: { limit } }),
+  ammfMerchants: (): Promise<AmmfMerchant[]> => apiClient.get('/base2/ammf/merchants'),
+  ammfRejections: (limit = 30): Promise<AmmfRejection[]> => apiClient.get('/base2/ammf/rejections', { params: { limit } }),
   merchantSummary: (): Promise<Base2MerchantSummary[]> => apiClient.get('/base2/merchants/summary'),
   settlements: (params: { status?: string; settlementDate?: string; merchant?: string; limit?: number }): Promise<Base2Settlement[]> =>
     apiClient.get('/base2/settlements', { params }),

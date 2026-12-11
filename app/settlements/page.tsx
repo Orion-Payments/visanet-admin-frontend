@@ -114,6 +114,8 @@ export default function Base2MonitorPage() {
     enabled: !!selectedDay,
   });
 
+  const ammfMerchants = useQuery({ queryKey: ['base2', 'ammf-merchants'], queryFn: base2Service.ammfMerchants, ...live });
+  const ammfRejections = useQuery({ queryKey: ['base2', 'ammf-rejections'], queryFn: () => base2Service.ammfRejections(30), ...live });
   const merchants = useQuery({ queryKey: ['base2', 'merchants'], queryFn: base2Service.merchantSummary, ...live });
   const merchantDetails = useQuery({
     queryKey: ['base2', 'merchant-details', selectedMerchant?.merchantTaxId],
@@ -170,6 +172,12 @@ export default function Base2MonitorPage() {
       {overview.isError && (
         <div className="bg-error-container border border-error/40 text-error rounded-xl p-4 text-sm flex items-center gap-2">
           <AlertTriangle className="w-4 h-4" /> Sem resposta do visanet-admin-backend (/api/v1/base2). O serviço está no ar?
+        </div>
+      )}
+      {o && o.salesFromUnregisteredMerchants > 0 && (
+        <div className="bg-warning-container border border-warning/40 text-warning rounded-xl p-4 text-sm flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4" />
+          {o.salesFromUnregisteredMerchants} venda(s) apresentada(s) de lojista sem cadastro na Visa (AMMF).
         </div>
       )}
       {o && o.presentedWithoutAuthorization > 0 && (
@@ -417,6 +425,50 @@ export default function Base2MonitorPage() {
             </table>
           </div>
         )}
+      </Section>
+
+      {/* Cadastro AMMF */}
+      <Section title="Cadastro de lojistas na Visa (AMMF)" icon={Building2}
+        action={<span className="text-xs text-on-surface-variant">a adquirente manda o TC 50 de cada lojista; a Visa responde ID (aceito) ou RJ (recusado)</span>}>
+        <div className="grid grid-cols-1 xl:grid-cols-2 divide-y xl:divide-y-0 xl:divide-x divide-outline-variant">
+          <div className="overflow-x-auto">
+            <p className="px-4 pt-3 text-sm font-semibold text-on-surface">Cadastrados ({(ammfMerchants.data ?? []).length})</p>
+            <table className="w-full text-left">
+              <thead><tr><th className={th}>Lojista</th><th className={th}>Código AMMF</th><th className={th}>MCC</th><th className={th}>Atualizado</th></tr></thead>
+              <tbody className="divide-y divide-outline-variant">
+                {(ammfMerchants.data ?? []).length === 0 && (
+                  <tr><td colSpan={4} className={`${td} text-center text-outline italic py-6`}>Nenhum lojista cadastrado.</td></tr>
+                )}
+                {(ammfMerchants.data ?? []).map((m) => (
+                  <tr key={m.acquirerBin + m.merchantId}>
+                    <td className={td}><p className="font-semibold">{m.legalName}</p><p className="text-[11px] font-mono text-on-surface-variant">{m.taxId} · {m.city}/{m.state}</p></td>
+                    <td className={`${td} font-mono text-xs`}>{m.visaAmmfId}</td>
+                    <td className={td}>{m.mcc}</td>
+                    <td className={`${td} text-xs`}>{dateTimeBr(m.updatedAt)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="overflow-x-auto">
+            <p className="px-4 pt-3 text-sm font-semibold text-on-surface">Recusas recentes (RJ)</p>
+            <table className="w-full text-left">
+              <thead><tr><th className={th}>Lojista</th><th className={th}>Motivos</th><th className={th}>Quando</th></tr></thead>
+              <tbody className="divide-y divide-outline-variant">
+                {(ammfRejections.data ?? []).length === 0 && (
+                  <tr><td colSpan={3} className={`${td} text-center text-outline italic py-6`}>Nenhuma recusa.</td></tr>
+                )}
+                {(ammfRejections.data ?? []).map((r) => (
+                  <tr key={r.id}>
+                    <td className={td}><p className="font-semibold">{r.legalName ?? '—'}</p><p className="text-[11px] font-mono text-on-surface-variant">{r.taxId ?? r.merchantId}</p></td>
+                    <td className={`${td} text-xs text-error`}>{r.reasons}</td>
+                    <td className={`${td} text-xs`}>{dateTimeBr(r.createdAt)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </Section>
 
       <div className="grid grid-cols-1 gap-6">
