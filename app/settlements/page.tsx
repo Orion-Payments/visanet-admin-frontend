@@ -3,13 +3,13 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
-  AlertTriangle, ArrowDownToLine, CalendarClock, CheckCircle2, Clock, FileInput, FileOutput,
+  AlertTriangle, ArrowDownToLine, Building2, CalendarClock, CheckCircle2, Clock, FileInput, FileOutput,
   Inbox, PlayCircle, RefreshCw, Send, XCircle,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { MetricCard } from '@/components/MetricCard';
 import {
-  base2Service, Base2CalendarDay, Base2ClearingFile, Base2JobRun, Base2Settlement,
+  base2Service, Base2CalendarDay, Base2ClearingFile, Base2JobRun, Base2MerchantSummary, Base2Settlement,
 } from '@/services/base2Service';
 
 const REFRESH_MS = 15000;
@@ -94,6 +94,7 @@ export default function Base2MonitorPage() {
   const queryClient = useQueryClient();
   const [onlyActivity, setOnlyActivity] = useState(true);
   const [selectedDay, setSelectedDay] = useState<Base2CalendarDay | null>(null);
+  const [selectedMerchant, setSelectedMerchant] = useState<Base2MerchantSummary | null>(null);
 
   const live = { refetchInterval: REFRESH_MS };
   const overview = useQuery({ queryKey: ['base2', 'overview'], queryFn: base2Service.overview, ...live });
@@ -111,6 +112,13 @@ export default function Base2MonitorPage() {
       settlementDate: selectedDay!.settlementDate, status: selectedDay!.status, limit: 200,
     }),
     enabled: !!selectedDay,
+  });
+
+  const merchants = useQuery({ queryKey: ['base2', 'merchants'], queryFn: base2Service.merchantSummary, ...live });
+  const merchantDetails = useQuery({
+    queryKey: ['base2', 'merchant-details', selectedMerchant?.merchantTaxId],
+    queryFn: () => base2Service.settlements({ merchant: selectedMerchant!.merchantTaxId ?? '', limit: 200 }),
+    enabled: !!selectedMerchant?.merchantTaxId,
   });
 
   const runJob = useMutation({
@@ -301,6 +309,7 @@ export default function Base2MonitorPage() {
                 <thead>
                   <tr>
                     <th className={th}>ARN</th>
+                    <th className={th}>Lojista</th>
                     <th className={th}>Cartão (produto Visa)</th>
                     <th className={th}>Produto</th>
                     <th className={th}>MCC</th>
@@ -313,11 +322,12 @@ export default function Base2MonitorPage() {
                 </thead>
                 <tbody className="divide-y divide-outline-variant">
                   {details.isLoading && (
-                    <tr><td colSpan={9} className={`${td} text-center`}><RefreshCw className="w-4 h-4 animate-spin inline" /></td></tr>
+                    <tr><td colSpan={10} className={`${td} text-center`}><RefreshCw className="w-4 h-4 animate-spin inline" /></td></tr>
                   )}
                   {(details.data ?? []).map((s) => (
                     <tr key={s.id}>
                       <td className={`${td} font-mono text-xs`}>{s.arn}</td>
+                      <td className={`${td} text-xs`}>{s.merchantName ?? '—'}<p className="font-mono text-outline">{s.merchantTaxId ?? ''}</p></td>
                       <td className={`${td} font-mono text-xs`}>
                         {s.account.slice(0, 6)}…{s.account.slice(-4)} <span className="text-outline">({s.visaProductId ?? '?'})</span>
                       </td>
@@ -337,6 +347,74 @@ export default function Base2MonitorPage() {
                 </tbody>
               </table>
             </div>
+          </div>
+        )}
+      </Section>
+
+      {/* Por lojista */}
+      <Section title="Por lojista" icon={Building2}
+        action={<span className="text-xs text-on-surface-variant">a Visa paga a adquirente; aqui é quanto cada lojista apresentou · clique para ver as vendas</span>}>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left">
+            <thead className="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th className={th}>Lojista</th><th className={th}>Cadastro AMMF</th>
+                <th className={`${th} text-right`}>Vendas</th><th className={`${th} text-right`}>Agendado</th>
+                <th className={`${th} text-right`}>Entregue</th><th className={`${th} text-right`}>Intercâmbio</th>
+                <th className={`${th} text-right`}>Sem autorização</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-outline-variant">
+              {(merchants.data ?? []).length === 0 && (
+                <tr><td colSpan={7} className={`${td} text-center text-outline italic py-8`}>Nenhuma venda apresentada.</td></tr>
+              )}
+              {(merchants.data ?? []).map((m) => {
+                const selected = selectedMerchant?.merchantTaxId === m.merchantTaxId;
+                return (
+                  <tr key={m.merchantTaxId ?? 'sem'} onClick={() => setSelectedMerchant(selected ? null : m)}
+                    className={`cursor-pointer hover:bg-surface-container ${selected ? 'bg-primary-container/40' : ''}`}>
+                    <td className={td}>
+                      <p className="font-semibold">{m.merchantName ?? 'sem identificação (venda antiga)'}</p>
+                      <p className="text-[11px] font-mono text-on-surface-variant">{m.merchantTaxId ?? '—'}{m.merchantCity ? ` · ${m.merchantCity}` : ''}</p>
+                    </td>
+                    <td className={td}>
+                      {m.registered === true ? <Badge tone="success">cadastrado</Badge>
+                        : m.registered === false ? <Badge tone="error">não cadastrado</Badge>
+                        : <Badge tone="neutral">não verificado</Badge>}
+                    </td>
+                    <td className={`${td} text-right`}>{m.sales}</td>
+                    <td className={`${td} text-right`}>{brl(m.scheduledGrossCents)}</td>
+                    <td className={`${td} text-right`}>{brl(m.deliveredGrossCents)}</td>
+                    <td className={`${td} text-right text-error`}>− {brl(m.interchangeCents)}</td>
+                    <td className={`${td} text-right`}>{m.withoutAuthorization > 0 ? <Badge tone="warning">{m.withoutAuthorization}</Badge> : 0}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        {selectedMerchant && (
+          <div className="border-t border-outline-variant bg-surface-container-low p-3 overflow-x-auto">
+            <p className="px-2 pb-2 text-sm font-semibold text-on-surface">Vendas de {selectedMerchant.merchantName ?? selectedMerchant.merchantTaxId}</p>
+            <table className="w-full text-left">
+              <thead><tr>
+                <th className={th}>Liquidação</th><th className={th}>Situação</th><th className={th}>ARN</th><th className={th}>Produto</th>
+                <th className={`${th} text-right`}>Bruto</th><th className={`${th} text-right`}>Intercâmbio</th><th className={th}>Autorização</th>
+              </tr></thead>
+              <tbody className="divide-y divide-outline-variant">
+                {(merchantDetails.data ?? []).map((s) => (
+                  <tr key={s.id}>
+                    <td className={td}>{dateBr(s.settlementDate)}</td>
+                    <td className={td}>{s.status === 'DELIVERED' ? <Badge tone="success">entregue</Badge> : <Badge tone="warning">agendada</Badge>}</td>
+                    <td className={`${td} font-mono text-xs`}>{s.arn}</td>
+                    <td className={td}>{productLabel(s)}</td>
+                    <td className={`${td} text-right`}>{brl(s.grossCents)}</td>
+                    <td className={`${td} text-right`}>{brl(s.interchangeCents)}</td>
+                    <td className={td}>{s.authorizationCaptured ? <Badge tone="success">capturada</Badge> : <Badge tone="warning">sem autorização</Badge>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         )}
       </Section>

@@ -39,6 +39,15 @@ export interface NetworkLog {
   responseCode: string;
   status?: string;
   processedAt: string;
+  // Quem vendeu e como (DE 42, 41, 18, 22) e o estado da autorização (SIM-01)
+  stan?: string;
+  panMasked?: string;
+  terminalId?: string;
+  merchantId?: string;
+  mcc?: string;
+  posEntryMode?: string;
+  authCode?: string;
+  captureArn?: string;
   iso8583Raw?: string;
   iso8583Decoded?: Record<string, string>;
 }

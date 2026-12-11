@@ -51,6 +51,9 @@ export default function NetworkLogTable({ initialLogs }: NetworkLogTableProps) {
             <thead>
               <tr className="bg-surface-container-low border-b border-outline-variant text-outline uppercase text-xs tracking-wider">
                 <th className="px-6 py-4">TXN ID</th>
+                <th className="px-6 py-4">MTI</th>
+                <th className="px-6 py-4">Lojista (CNPJ · MCC)</th>
+                <th className="px-6 py-4">Terminal</th>
                 <th className="px-6 py-4">Issuer</th>
                 <th className="px-6 py-4">Amount</th>
                 <th className="px-6 py-4">Status</th>
@@ -60,7 +63,7 @@ export default function NetworkLogTable({ initialLogs }: NetworkLogTableProps) {
             <tbody className="divide-y divide-outline-variant">
               {displayLogs.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-6 py-8 text-center text-on-surface-variant italic">
+                  <td colSpan={8} className="px-6 py-8 text-center text-on-surface-variant italic">
                     Listening for incoming connections...
                   </td>
                 </tr>
@@ -76,6 +79,12 @@ export default function NetworkLogTable({ initialLogs }: NetworkLogTableProps) {
                     }`}
                   >
                     <td className="px-6 py-4 font-medium text-on-surface">TXN-{log.id}</td>
+                    <td className="px-6 py-4 font-mono text-xs">{log.mti}</td>
+                    <td className="px-6 py-4 font-mono text-xs text-on-surface">
+                      {log.merchantId ? log.merchantId : <span className="text-outline">não informado</span>}
+                      {log.mcc && <span className="text-on-surface-variant"> · {log.mcc}</span>}
+                    </td>
+                    <td className="px-6 py-4 font-mono text-xs text-on-surface-variant">{log.terminalId ?? '—'}</td>
                     <td className="px-6 py-4 text-on-surface-variant">{log.issuerId}</td>
                     <td className="px-6 py-4 font-medium text-on-surface">
                       {new Intl.NumberFormat('en-US', { minimumFractionDigits: 2 }).format(log.amount)}

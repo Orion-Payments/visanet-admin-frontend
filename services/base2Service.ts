@@ -100,6 +100,22 @@ export interface Base2Settlement {
   settlementFile: string | null;
   /** A apresentação capturou a autorização 0100 (dual message). */
   authorizationCaptured: boolean;
+  merchantTaxId: string | null;
+  merchantName: string | null;
+  merchantCity: string | null;
+  merchantRegistered: boolean | null;
+}
+
+export interface Base2MerchantSummary {
+  merchantTaxId: string | null;
+  merchantName: string | null;
+  merchantCity: string | null;
+  sales: number;
+  scheduledGrossCents: number;
+  deliveredGrossCents: number;
+  interchangeCents: number;
+  withoutAuthorization: number;
+  registered: boolean | null;
 }
 
 export const base2Service = {
@@ -108,7 +124,8 @@ export const base2Service = {
   clearingFiles: (limit = 20): Promise<Base2ClearingFile[]> => apiClient.get('/base2/clearing-files', { params: { limit } }),
   settlementFiles: (limit = 20): Promise<Base2SettlementFile[]> =>
     apiClient.get('/base2/settlement-files', { params: { limit } }),
-  settlements: (params: { status?: string; settlementDate?: string; limit?: number }): Promise<Base2Settlement[]> =>
+  merchantSummary: (): Promise<Base2MerchantSummary[]> => apiClient.get('/base2/merchants/summary'),
+  settlements: (params: { status?: string; settlementDate?: string; merchant?: string; limit?: number }): Promise<Base2Settlement[]> =>
     apiClient.get('/base2/settlements', { params }),
   runs: (onlyWithActivity: boolean, limit = 30): Promise<Base2JobRun[]> =>
     apiClient.get('/base2/runs', { params: { limit, onlyWithActivity } }),
