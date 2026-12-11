@@ -4,6 +4,10 @@ import { Terminal } from 'lucide-react';
 import { transactionService } from '@/services/transactionService';
 import { getFriendlyErrorMessage } from '@/lib/error-handler';
 
+// Busca o log na renderização: sem isto o Next gera a página no build (sem backend) e o HTML estático fica com
+// "Falha na comunicação com a API" para sempre. Igual a bins e issuers.
+export const dynamic = 'force-dynamic';
+
 export default async function NetworkLogPage() {
   let initialLogs: NetworkLog[] = [];
   let error = null;
